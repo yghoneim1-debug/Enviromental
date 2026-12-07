@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="burgundy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINAL REVISION WORKSHEET - ENVIRONMENTAL SCIENCE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp scientific & UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. THEME SYSTEM & CSS VARIABLES (Default: Burgundy)
+       ========================================================================== */
+    :root,
+    [data-theme="burgundy"] {
+      --bg-primary: #240710;
+      --bg-secondary: #340b18;
+      --bg-card: rgba(63, 14, 30, 0.78);
+      --bg-card-hover: rgba(84, 19, 40, 0.92);
+      --bg-elevated: #471022;
+      --text-primary: #fdf6f3;
+      --text-secondary: #e2c6c0;
+      --text-muted: #b8918a;
+      --accent: #e5987e;
+      --accent-hover: #f0ab93;
+      --accent-contrast: #240710;
+      --border: rgba(244, 214, 206, 0.16);
+      --border-strong: rgba(229, 152, 126, 0.45);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --glow: rgba(229, 152, 126, 0.25);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f6f7f9;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-hover: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-contrast: #ffffff;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 118, 110, 0.4);
+      --success: #059669;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #e11d48;
+      --danger-bg: rgba(225, 29, 72, 0.12);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.14);
+      --glow: rgba(15, 118, 110, 0.18);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #09090b;
+      --bg-secondary: #121215;
+      --bg-card: rgba(24, 24, 29, 0.88);
+      --bg-card-hover: rgba(36, 36, 44, 0.95);
+      --bg-elevated: #1e1e24;
+      --text-primary: #fafafa;
+      --text-secondary: #d4d4d8;
+      --text-muted: #8e8e98;
+      --accent: #a78bfa;
+      --accent-hover: #c4b5fd;
+      --accent-contrast: #09090b;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(167, 139, 250, 0.45);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --glow: rgba(167, 139, 250, 0.22);
+    }
+
+    [data-theme="ocean"] {
+      --bg-primary: #061826;
+      --bg-secondary: #0b253a;
+      --bg-card: rgba(14, 45, 69, 0.82);
+      --bg-card-hover: rgba(20, 62, 94, 0.92);
+      --bg-elevated: #113652;
+      --text-primary: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --text-muted: #7dd3fc;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-contrast: #061826;
+      --border: rgba(186, 230, 253, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.48);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --glow: rgba(56, 189, 248, 0.24);
+    }
+
+    [data-theme="forest"] {
+      --bg-primary: #071b14;
+      --bg-secondary: #0d2b20;
+      --bg-card: rgba(17, 51, 39, 0.82);
+      --bg-card-hover: rgba(24, 69, 53, 0.92);
+      --bg-elevated: #143d2e;
+      --text-primary: #ecfdf5;
+      --text-secondary: #bbf7d0;
+      --text-muted: #86efac;
+      --accent: #4ade80;
+      --accent-hover: #86efac;
+      --accent-contrast: #071b14;
+      --border: rgba(187, 247, 208, 0.16);
+      --border-strong: rgba(74, 222, 128, 0.45);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --glow: rgba(74, 222, 128, 0.22);
+    }
+
+    [data-theme="amber"] {
+      --bg-primary: #1c1108;
+      --bg-secondary: #2b1a0c;
+      --bg-card: rgba(54, 33, 15, 0.84);
+      --bg-card-hover: rgba(74, 46, 21, 0.94);
+      --bg-elevated: #3f2611;
+      --text-primary: #fffbeb;
+      --text-secondary: #fde68a;
+      --text-muted: #d97706;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-contrast: #1c1108;
+      --border: rgba(253, 230, 138, 0.16);
+      --border-strong: rgba(245, 158, 11, 0.48);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --glow: rgba(245, 158, 11, 0.25);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL BASE STYLES & SMOOTH TRANSITIONS
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.25s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .font-mono-key {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       3. ANIMATIONS & KEYFRAMES
+       ========================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px var(--glow), 0 10px 30px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 42px var(--glow), 0 14px 36px rgba(0, 0, 0, 0.45); }
+    }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardEnterRight {
+      from {
+        opacity: 0;
+        transform: translateX(36px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes cardEnterLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-36px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .animate-slide-up {
+      animation: slideUpFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-enter-right {
+      animation: cardEnterRight 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-enter-left {
+      animation: cardEnterLeft 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-pop {
+      animation: popBounce 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .animate-shake {
+      animation: shakeGentle 0.4s ease-in-out;
+    }
+
+    /* Keycap Badge Styling */
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      height: 1.65rem;
+      padding: 0 0.4rem;
+      border-radius: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--bg-primary);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 2px 0 var(--border-strong);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .option-btn:active .keycap,
+    .keycap-pressed {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--border-strong);
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Glass Card Surface */
+    .glass-surface {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+
+    /* Font scale modifiers */
+    .font-scale-sm { font-size: 0.92rem; }
+    .font-scale-md { font-size: 1rem; }
+    .font-scale-lg { font-size: 1.12rem; }
+  </style>
+</head>
+<body class="font-scale-md selection:bg-amber-500/30">
+
+  <!-- Ambient Decorative Background Geometry -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full opacity-20 blur-3xl" style="background: var(--accent);"></div>
+    <div class="absolute top-1/2 -right-40 w-[30rem] h-[30rem] rounded-full opacity-15 blur-3xl" style="background: var(--accent);"></div>
+    <svg class="absolute bottom-8 left-8 w-44 h-44 opacity-[0.06] animate-float" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8"/>
+      <path d="M100 25C130 65 130 135 100 175C70 135 70 65 100 25Z" stroke="currentColor" stroke-width="2"/>
+      <path d="M25 100H175" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- ==========================================================================
+       SCREEN 1: HERO FRONT PAGE
+       ========================================================================== -->
+  <section id="landing-screen" class="relative z-10 min-h-screen flex flex-col justify-between px-4 sm:px-8 py-6">
+    <!-- Top bar on landing with quick theme/settings access -->
+    <header class="w-full max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-surface text-xs font-semibold tracking-wider uppercase" style="color: var(--accent);">
+        <i class="fa-solid fa-earth-americas"></i>
+        <span>Grade Environmental Science • Master Revision</span>
+      </div>
+      <button onclick="openSettings()" class="flex items-center gap-2 px-4 py-2 rounded-xl glass-surface hover:scale-105 active:scale-95 text-sm font-medium cursor-pointer" title="Open Settings">
+        <i class="fa-solid fa-gear" style="color: var(--accent);"></i>
+        <span class="hidden sm:inline">Theme & Settings</span>
+      </button>
+    </header>
+
+    <!-- Center Hero Content -->
+    <main class="w-full max-w-4xl mx-auto text-center my-auto py-12 animate-slide-up">
+      <!-- Ecological Emblem -->
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl mb-7 glass-surface animate-float shadow-xl" style="border-color: var(--border-strong);">
+        <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+          <path d="M32 8C20 20 14 31 14 41C14 50.9411 22.0589 59 32 59C41.9411 59 50 50.9411 50 41C50 31 44 20 32 8Z" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="2.5"/>
+          <path d="M32 22V50M32 34L41 26M32 42L23 34" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4" style="color: var(--text-primary);">
+        FINAL REVISION WORKSHEET - ENVIRONMENTAL SCIENCE
+      </h1>
+
+      <p class="text-base sm:text-xl font-medium max-w-2xl mx-auto mb-8 leading-relaxed" style="color: var(--text-secondary);">
+        Chapter 6: Biomes &amp; Aquatic Ecosystems • Uses of Fresh Water
+      </p>
+
+      <!-- Coverage Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 text-xs sm:text-sm">
+        <span class="px-3.5 py-1.5 rounded-full glass-surface font-medium"><i class="fa-solid fa-list-check mr-1.5" style="color: var(--accent);"></i>30 Multiple Choice</span>
+        <span class="px-3.5 py-1.5 rounded-full glass-surface font-medium"><i class="fa-solid fa-check-double mr-1.5" style="color: var(--accent);"></i>15 True / False</span>
+        <span class="px-3.5 py-1.5 rounded-full glass-surface font-medium"><i class="fa-solid fa-link mr-1.5" style="color: var(--accent);"></i>8 Term Matching</span>
+        <span class="px-3.5 py-1.5 rounded-full glass-surface font-medium"><i class="fa-solid fa-microscope mr-1.5" style="color: var(--accent);"></i>2 Case Studies (8 Qs)</span>
+      </div>
+
+      <!-- Primary Start Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="start-btn" onclick="startWorksheet()" class="group relative inline-flex items-center justify-center gap-3 px-10 py-4 sm:px-12 sm:py-5 rounded-2xl text-lg sm:text-xl font-extrabold tracking-wide cursor-pointer animate-pulse-glow hover:scale-105 active:scale-95 transition-transform" style="background: var(--accent); color: var(--accent-contrast);">
+          <span>Start Revision</span>
+          <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1.5"></i>
+          <span class="ml-1 px-2 py-0.5 rounded-md text-xs font-mono-key opacity-80" style="background: rgba(0,0,0,0.18);">Enter ↵</span>
+        </button>
+      </div>
+
+      <!-- Keyboard Shortcut Quick Preview -->
+      <div class="mt-10 inline-flex flex-wrap items-center justify-center gap-4 px-5 py-3 rounded-2xl glass-surface text-xs" style="color: var(--text-muted);">
+        <span class="flex items-center gap-1.5"><span class="keycap">1</span>–<span class="keycap">4</span> Select A–D</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="flex items-center gap-1.5"><span class="keycap">Enter ↵</span> Next Question</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="flex items-center gap-1.5"><span class="keycap">F</span> Flag Question</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="flex items-center gap-1.5"><span class="keycap">G</span> Field Guide Charts</span>
+      </div>
+    </main>
+
+    <footer class="w-full max-w-6xl mx-auto text-center text-xs py-2" style="color: var(--text-muted);">
+      Complete Question Bank • Instant Keyboard Solving • Interactive Field Guide &amp; Flashcards
+    </footer>
+  </section>
+
+  <!-- ==========================================================================
+       SCREEN 2: MAIN INTERACTIVE WORKSHEET WORKSPACE
+       ========================================================================== -->
+  <div id="workspace-screen" class="hidden relative z-10 min-h-screen flex flex-col">
+
+    <!-- Sticky Top Header Bar -->
+    <header class="sticky top-0 z-30 glass-surface border-b" style="border-color: var(--border);">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <!-- Left: Brand & Back to Cover -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="returnToLanding()" class="p-2.5 rounded-xl hover:bg-white/10 cursor-pointer shrink-0" title="Back to Front Page">
+            <i class="fa-solid fa-house text-sm" style="color: var(--accent);"></i>
+          </button>
+          <div class="truncate">
+            <div class="text-xs font-bold tracking-wider uppercase truncate" style="color: var(--accent);">Final Revision Worksheet</div>
+            <div class="text-sm sm:text-base font-extrabold truncate">Environmental Science</div>
+          </div>
+        </div>
+
+        <!-- Center: Progress Bar & Streak -->
+        <div class="hidden md:flex flex-col flex-1 max-w-md mx-4">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+            <span id="progress-label" style="color: var(--text-secondary);">Progress: 0 / 61 Answered</span>
+            <div class="flex items-center gap-3">
+              <span id="streak-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold" style="background: var(--warning-bg); color: var(--warning);">
+                <i class="fa-solid fa-fire"></i> <span id="streak-count">0</span> Streak
+              </span>
+              <span id="timer-display" class="font-mono-key text-xs" style="color: var(--text-muted);">00:00</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: var(--bg-primary);">
+            <div id="global-progress-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
+          </div>
+        </div>
+
+        <!-- Right: Creative Study Tools + Settings Button -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Idea #1: Biome & Freshwater Visual Field Guide -->
+          <button onclick="toggleFieldGuide()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer hover:scale-105 active:scale-95" style="background: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);" title="Open Field Guide & Data Charts (Shortcut: G)">
+            <i class="fa-solid fa-chart-pie" style="color: var(--accent);"></i>
+            <span class="hidden lg:inline">Field Guide</span>
+          </button>
+
+          <!-- Idea #5: Flashcard Rapid Review Toggle -->
+          <button id="flashcard-toggle-btn" onclick="toggleFlashcardMode()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer hover:scale-105 active:scale-95" style="background: var(--bg-elevated); border-color: var(--border); color: var(--text-primary);" title="Switch to 3D Flashcard Mode">
+            <i class="fa-solid fa-layer-group" style="color: var(--accent);"></i>
+            <span class="hidden lg:inline">Flashcards</span>
+          </button>
+
+          <!-- Results / Submit Button -->
+          <button onclick="showResultsDashboard()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer hover:scale-105 active:scale-95" style="background: var(--accent); color: var(--accent-contrast);" title="View Score & Mistake Clinic">
+            <i class="fa-solid fa-square-poll-vertical"></i>
+            <span class="hidden sm:inline">Results</span>
+          </button>
+
+          <!-- Settings Button (Top-Right) -->
+          <button onclick="openSettings()" class="p-2.5 rounded-xl border cursor-pointer hover:rotate-45 transition-transform" style="background: var(--bg-elevated); border-color: var(--border-strong); color: var(--accent);" title="Settings & Themes">
+            <i class="fa-solid fa-gear text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Progress Bar -->
+      <div class="md:hidden px-4 pb-2.5">
+        <div class="flex justify-between text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">
+          <span id="mobile-progress-label">0 / 61 Answered</span>
+          <span><i class="fa-solid fa-fire text-amber-400"></i> <span id="mobile-streak-count">0</span> • <span id="mobile-timer-display">00:00</span></span>
+        </div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-primary);">
+          <div id="mobile-progress-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
+        </div>
+      </div>
+
+      <!-- Section Navigation Ribbon -->
+      <div class="border-t overflow-x-auto" style="border-color: var(--border); background: var(--bg-secondary);">
+        <div id="section-tabs" class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 whitespace-nowrap">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter / Active Mode Banner (e.g. Retry Missed / Flagged Only) -->
+    <div id="filter-banner" class="hidden max-w-5xl w-full mx-auto px-4 pt-4">
+      <div class="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold" style="background: var(--warning-bg); border: 1px solid var(--warning); color: var(--text-primary);">
+        <span id="filter-banner-text"><i class="fa-solid fa-filter mr-2"></i>Showing Flagged &amp; Missed Questions</span>
+        <button onclick="clearQuestionFilter()" class="underline font-bold cursor-pointer ml-4">Show All 61 Questions</button>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         MAIN QUESTION STAGE (Standard Interactive Mode)
+         ======================================================================== -->
+    <main id="question-stage" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-between">
+      <!-- Dynamic Question Card Container -->
+      <div id="question-card-container" class="w-full">
+        <!-- Injected by renderCurrentQuestion() -->
+      </div>
+
+      <!-- Bottom Navigation Controls & Keyboard Helper -->
+      <div class="mt-8 pt-5 border-t flex flex-col sm:flex-row items-center justify-between gap-4" style="border-color: var(--border);">
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-start">
+          <button id="prev-btn" onclick="prevQuestion()" class="flex items-center gap-2 px-5 py-3 rounded-xl font-semibold glass-surface hover:scale-105 active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Previous</span>
+            <span class="keycap hidden md:inline-flex">←</span>
+          </button>
+
+          <!-- Question Navigator Drawer Trigger -->
+          <button onclick="toggleQuestionMap()" class="flex items-center gap-2 px-4 py-3 rounded-xl font-semibold glass-surface hover:scale-105 active:scale-95 cursor-pointer text-sm">
+            <i class="fa-solid fa-grip" style="color: var(--accent);"></i>
+            <span id="q-counter-pill">Q 1 of 61</span>
+          </button>
+        </div>
+
+        <!-- Keyboard Shortcut Legend (Desktop) -->
+        <div id="keyboard-hint-bar" class="hidden lg:flex items-center gap-3 text-xs" style="color: var(--text-muted);">
+          <span><span class="keycap">1</span>–<span class="keycap">4</span> Choose</span>
+          <span><span class="keycap">F</span> Flag</span>
+          <span><span class="keycap">Enter ↵</span> Next</span>
+        </div>
+
+        <button id="next-btn" onclick="handleNextAction()" class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-extrabold tracking-wide shadow-lg hover:scale-105 active:scale-95 cursor-pointer" style="background: var(--accent); color: var(--accent-contrast);">
+          <span id="next-btn-text">Next Question</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span class="keycap" style="background: rgba(0,0,0,0.2); color: inherit; border-color: rgba(0,0,0,0.25);">Enter ↵</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ========================================================================
+         IDEA #5: 3D FLASHCARD RAPID REVIEW STAGE
+         ======================================================================== -->
+    <main id="flashcard-stage" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col items-center justify-center">
+      <div class="w-full flex items-center justify-between mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full glass-surface" style="color: var(--accent);">
+          <i class="fa-solid fa-bolt mr-1.5"></i>Flashcard Rapid Review Mode
+        </span>
+        <span id="fc-counter" class="text-sm font-bold" style="color: var(--text-secondary);">Card 1 / 61</span>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div onclick="flipFlashcard()" class="w-full h-80 sm:h-96 perspective-1000 cursor-pointer select-none">
+        <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden glass-surface rounded-3xl p-6 sm:p-10 flex flex-col justify-between shadow-2xl" style="border-color: var(--border-strong);">
+            <div class="flex items-center justify-between text-xs font-semibold" style="color: var(--text-muted);">
+              <span id="fc-section-tag">Chapter 6 • Multiple Choice</span>
+              <span>Click or press <span class="keycap">Space</span> to flip</span>
+            </div>
+            <div id="fc-front-text" class="text-xl sm:text-2xl font-bold text-center leading-relaxed my-auto">
+              Question text...
+            </div>
+            <div class="text-center text-xs font-medium" style="color: var(--accent);">
+              <i class="fa-solid fa-rotate mr-1"></i> Tap card to reveal answer &amp; explanation
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 sm:p-10 flex flex-col justify-between shadow-2xl" style="background: var(--bg-elevated); border: 2px solid var(--accent);">
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">
+              <span>Correct Answer</span>
+              <span><i class="fa-solid fa-circle-check"></i> Verified Key</span>
+            </div>
+            <div class="my-auto text-center space-y-4">
+              <div id="fc-back-answer" class="text-xl sm:text-2xl font-extrabold" style="color: var(--success);">
+                Answer
+              </div>
+              <p id="fc-back-explanation" class="text-sm sm:text-base leading-relaxed max-w-xl mx-auto" style="color: var(--text-secondary);">
+                Explanation...
+              </p>
+            </div>
+            <div class="text-center text-xs" style="color: var(--text-muted);">
+              Press <span class="keycap">1</span> Still Learning • <span class="keycap">2</span> Mastered
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Controls -->
+      <div class="w-full grid grid-cols-3 gap-3 mt-6">
+        <button onclick="prevFlashcard()" class="py-3.5 px-4 rounded-xl font-bold glass-surface hover:scale-105 active:scale-95 cursor-pointer">
+          <i class="fa-solid fa-arrow-left mr-1.5"></i> Prev
+        </button>
+        <button onclick="markFlashcard(false)" class="py-3.5 px-4 rounded-xl font-bold cursor-pointer hover:scale-105 active:scale-95" style="background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning);">
+          <span class="keycap mr-1.5">1</span> Still Learning
+        </button>
+        <button onclick="markFlashcard(true)" class="py-3.5 px-4 rounded-xl font-bold cursor-pointer hover:scale-105 active:scale-95" style="background: var(--success-bg); color: var(--success); border: 1px solid var(--success);">
+          <span class="keycap mr-1.5">2</span> Mastered
+        </button>
+      </div>
+    </main>
+
+    <!-- ========================================================================
+         SCREEN 3: FINAL RESULTS & IDEA #3 SMART MISTAKE CLINIC
+         ======================================================================== -->
+    <main id="results-screen" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 animate-slide-up">
+      <div class="glass-surface rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b" style="border-color: var(--border);">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2" style="background: var(--accent); color: var(--accent-contrast);">
+              Revision Performance Report
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold">Worksheet Summary &amp; Mistake Clinic</h2>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">Review your section accuracy, flagged items, and retry missed questions.</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-center px-6 py-4 rounded-2xl" style="background: var(--bg-elevated); border: 1px solid var(--border-strong);">
+              <div id="final-score-pct" class="text-3xl sm:text-4xl font-extrabold" style="color: var(--accent);">0%</div>
+              <div id="final-score-fraction" class="text-xs font-semibold mt-1" style="color: var(--text-muted);">0 / 53 Auto-Graded</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Breakdown Grid -->
+        <div id="section-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-8">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+          <div class="flex flex-wrap gap-3">
+            <button onclick="startMissedRetry()" id="retry-missed-btn" class="px-6 py-3.5 rounded-xl font-bold cursor-pointer hover:scale-105 active:scale-95 flex items-center gap-2" style="background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger);">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>Retry Missed &amp; Flagged (<span id="missed-count-badge">0</span>)</span>
+            </button>
+            <button onclick="backToWorksheetFromResults()" class="px-6 py-3.5 rounded-xl font-bold glass-surface hover:scale-105 active:scale-95 cursor-pointer">
+              <i class="fa-solid fa-arrow-left mr-2"></i>Back to Questions
+            </button>
+          </div>
+          <button onclick="resetAllProgress()" class="px-5 py-3 rounded-xl text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer" style="color: var(--danger);">
+            <i class="fa-solid fa-trash-can mr-1.5"></i>Reset Entire Worksheet
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 1: SETTINGS & THEME CUSTOMIZER (Top-Right Gear)
+       ========================================================================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl animate-slide-up" style="background: var(--bg-secondary); border: 1px solid var(--border-strong);">
+      <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border);">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-sliders text-lg" style="color: var(--accent);"></i>
+          <h3 class="font-display text-xl font-extrabold">Worksheet Settings</h3>
+        </div>
+        <button onclick="closeSettings()" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-6 my-6 max-h-[70vh] overflow-y-auto pr-1">
+        <!-- Theme Selector -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">
+            Color Theme (Default: Burgundy)
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <button onclick="setTheme('burgundy')" data-theme-btn="burgundy" class="theme-choice flex items-center gap-2.5 p-3 rounded-xl border text-left cursor-pointer font-semibold text-sm" style="background: #340b18; color: #fdf6f3; border-color: #e5987e;">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background: #e5987e;"></span>
+              <span>Burgundy</span>
+            </button>
+            <button onclick="setTheme('light')" data-theme-btn="light" class="theme-choice flex items-center gap-2.5 p-3 rounded-xl border text-left cursor-pointer font-semibold text-sm" style="background: #ffffff; color: #0f172a; border-color: #cbd5e1;">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background: #0f766e;"></span>
+              <span>White / Light</span>
+            </button>
+            <button onclick="setTheme('dark')" data-theme-btn="dark" class="theme-choice flex items-center gap-2.5 p-3 rounded-xl border text-left cursor-pointer font-semibold text-sm" style="background: #121215; color: #fafafa; border-color: #3f3f46;">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background: #a78bfa;"></span>
+              <span>Black / Dark</span>
+            </button>
+            <button onclick="setTheme('ocean')" data-theme-btn="ocean" class="theme-choice flex items-center gap-2.5 p-3 rounded-xl border text-left cursor-pointer font-semibold text-sm" style="background: #0b253a; color: #f0f9ff; border-color: #38bdf8;">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background: #38bdf8;"></span>
+              <span>Ocean Blue</span>
+            </button>
+            <button onclick="setTheme('forest')" data-theme-btn="forest" class="theme-choice flex items-center gap-2.5 p-3 rounded-xl border text-left cursor-pointer font-semibold text-sm" style="background: #0d2b20; color: #ecfdf5; border-color: #4ade80;">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background: #4ade80;"></span>
+              <span>Forest Green</span>
+            </button>
+            <button onclick="setTheme('amber')" data-theme-btn="amber" class="theme-choice flex items-center gap-2.5 p-3 rounded-xl border text-left cursor-pointer font-semibold text-sm" style="background: #2b1a0c; color: #fffbeb; border-color: #f59e0b;">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background: #f59e0b;"></span>
+              <span>Sunset Amber</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Study Behavior Toggles -->
+        <div class="space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">
+            Study &amp; Feedback Preferences
+          </label>
+
+          <!-- Instant Feedback vs Exam Mode -->
+          <div class="flex items-center justify-between p-3.5 rounded-2xl glass-surface">
+            <div>
+              <div class="font-bold text-sm">Instant Answer Grading</div>
+              <div class="text-xs" style="color: var(--text-muted);">Show green/red feedback &amp; explanations immediately</div>
+            </div>
+            <input type="checkbox" id="toggle-instant-feedback" checked onchange="updateSettings()" class="w-5 h-5 accent-emerald-500 cursor-pointer" />
+          </div>
+
+          <!-- Auto-Advance -->
+          <div class="flex items-center justify-between p-3.5 rounded-2xl glass-surface">
+            <div>
+              <div class="font-bold text-sm">Auto-Advance on Correct Answer</div>
+              <div class="text-xs" style="color: var(--text-muted);">Automatically move to next question after 0.7s</div>
+            </div>
+            <input type="checkbox" id="toggle-auto-advance" onchange="updateSettings()" class="w-5 h-5 accent-emerald-500 cursor-pointer" />
+          </div>
+
+          <!-- Sound Effects -->
+          <div class="flex items-center justify-between p-3.5 rounded-2xl glass-surface">
+            <div>
+              <div class="font-bold text-sm">Synthesized Tactile Audio</div>
+              <div class="text-xs" style="color: var(--text-muted);">Subtle key click, chime, and feedback tones</div>
+            </div>
+            <input type="checkbox" id="toggle-sound" checked onchange="updateSettings()" class="w-5 h-5 accent-emerald-500 cursor-pointer" />
+          </div>
+
+          <!-- Font Size -->
+          <div class="flex items-center justify-between p-3.5 rounded-2xl glass-surface">
+            <div>
+              <div class="font-bold text-sm">Text Size</div>
+              <div class="text-xs" style="color: var(--text-muted);">Adjust readability for long study sessions</div>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setFontScale('sm')" class="px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer" style="border-color: var(--border-strong);">A-</button>
+              <button onclick="setFontScale('md')" class="px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer" style="border-color: var(--border-strong);">A</button>
+              <button onclick="setFontScale('lg')" class="px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer" style="border-color: var(--border-strong);">A+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeSettings()" class="w-full py-3.5 rounded-xl font-extrabold cursor-pointer hover:opacity-95" style="background: var(--accent); color: var(--accent-contrast);">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: IDEA #1 — INTERACTIVE BIOME & FRESHWATER FIELD GUIDE DRAWER
+       ========================================================================== -->
+  <div id="field-guide-modal" class="hidden fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-2xl h-full overflow-y-auto p-6 sm:p-8 shadow-2xl animate-enter-right" style="background: var(--bg-secondary); border-left: 1px solid var(--border-strong);">
+      <div class="flex items-center justify-between pb-4 border-b sticky top-0 z-10" style="background: var(--bg-secondary); border-color: var(--border);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Visual Reference &amp; Data Explorer</span>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold">Biomes &amp; Fresh Water Field Guide</h3>
+        </div>
+        <button onclick="toggleFieldGuide()" class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-6 mt-6">
+        <!-- Chart 1: Earth's Water Distribution -->
+        <div class="p-5 rounded-2xl glass-surface">
+          <h4 class="font-bold text-base mb-1"><i class="fa-solid fa-droplet mr-2" style="color: var(--accent);"></i>Earth's Water Distribution (Presentation Slide 2)</h4>
+          <p class="text-xs mb-4" style="color: var(--text-muted);">Very little of Earth's water is usable fresh water.</p>
+          <div class="space-y-3 text-xs font-semibold">
+            <div>
+              <div class="flex justify-between mb-1"><span>Salt Water in Oceans</span><span>97%</span></div>
+              <div class="w-full h-3 rounded-full overflow-hidden bg-black/30"><div class="h-full bg-sky-500 rounded-full" style="width: 97%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>Total Fresh Water on Earth</span><span>3%</span></div>
+              <div class="w-full h-3 rounded-full overflow-hidden bg-black/30"><div class="h-full bg-emerald-400 rounded-full" style="width: 12%;"></div></div>
+            </div>
+            <div class="p-3 rounded-xl text-xs" style="background: var(--bg-primary); color: var(--text-secondary);">
+              <i class="fa-solid fa-snowflake text-sky-300 mr-1.5"></i><strong>2/3 (67%)</strong> of that 3% fresh water is frozen in glaciers and ice caps!
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2: Global Fresh Water Withdrawals -->
+        <div class="p-5 rounded-2xl glass-surface">
+          <h4 class="font-bold text-base mb-1"><i class="fa-solid fa-tractor mr-2" style="color: var(--accent);"></i>Global Fresh Water Withdrawals (FAO AQUASTAT)</h4>
+          <p class="text-xs mb-4" style="color: var(--text-muted);">About 7 out of every 10 liters withdrawn go to growing crops &amp; livestock.</p>
+          <div class="space-y-3 text-xs font-semibold">
+            <div>
+              <div class="flex justify-between mb-1"><span>1. Agriculture (Irrigation, Livestock, Food Processing)</span><span class="font-bold" style="color: var(--accent);">70%</span></div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden bg-black/30"><div class="h-full rounded-full" style="width: 70%; background: var(--accent);"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>2. Industry &amp; Energy (Manufacturing, Cooling, Hydro)</span><span>19%</span></div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden bg-black/30"><div class="h-full bg-sky-400 rounded-full" style="width: 19%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>3. Domestic / Household (Drinking, Cooking, Hygiene)</span><span>11%</span></div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden bg-black/30"><div class="h-full bg-emerald-400 rounded-full" style="width: 11%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 3: Biome Quick-Reference Matrix -->
+        <div class="p-5 rounded-2xl glass-surface">
+          <h4 class="font-bold text-base mb-3"><i class="fa-solid fa-mountain-sun mr-2" style="color: var(--accent);"></i>10 Major Terrestrial Biomes &amp; Key Facts</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Tropical Rain Forest</div>
+              <div style="color: var(--text-secondary);">≥ 2 m rain/yr, highest NPP, nutrient-poor soil, epiphytes, emergent/canopy/understory.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Tropical Dry Forest</div>
+              <div style="color: var(--text-secondary);">Warm year-round, seasonal rain, deciduous trees drop leaves in dry season.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Savanna</div>
+              <div style="color: var(--text-secondary);">Grasses + scattered trees; tree growth limited by frequent fires &amp; strong winds.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Desert</div>
+              <div style="color: var(--text-secondary);">&lt; 25 cm rain/yr; nocturnal animals get water from food; large ears release heat.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Temperate Rain Forest</div>
+              <div style="color: var(--text-secondary);">Largest in US Pacific Northwest; tall conifers (cedars, hemlocks), mossy floor.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Temperate Forest</div>
+              <div style="color: var(--text-secondary);">Even year-round rain; nutrient-rich soil from annual deciduous leaf drop.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Temperate Grassland</div>
+              <div style="color: var(--text-secondary);">Grasses grow from base; mostly converted to farmland.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Chaparral</div>
+              <div style="color: var(--text-secondary);">Mild wet winters, warm dry summers; some plants need fire to germinate.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Boreal Forest (Taiga)</div>
+              <div style="color: var(--text-secondary);">Low species diversity; conifers; animals have thick insulation &amp; small extremities.</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--bg-primary);">
+              <div class="font-bold" style="color: var(--accent);">Tundra</div>
+              <div style="color: var(--text-secondary);">Permafrost (frozen soil year-round); no tall trees; mosses &amp; lichens.</div>
+            </div>
+          </div>
+          <div class="mt-3 p-3 rounded-xl text-xs" style="background: var(--bg-primary); color: var(--text-secondary);">
+            <strong>Aquatic Notes:</strong> Freshwater salinity &lt; 0.5 ppt • Estuaries are <em>brackish</em> • Open Ocean holds &gt;90% of ocean water with low productivity.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 3: QUESTION NAVIGATOR GRID (Quick Jump Map)
+       ========================================================================== -->
+  <div id="question-map-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-3xl p-6 sm:p-8 shadow-2xl animate-slide-up" style="background: var(--bg-secondary); border: 1px solid var(--border-strong);">
+      <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border);">
+        <h3 class="font-display text-xl font-extrabold">Question Navigator (All 61 Items)</h3>
+        <button onclick="toggleQuestionMap()" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs my-3" style="color: var(--text-muted);">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500"></span> Answered / Correct</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500"></span> Incorrect</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400"></span> Flagged</span>
+      </div>
+      <div id="question-map-grid" class="grid grid-cols-6 sm:grid-cols-10 gap-2 max-h-[55vh] overflow-y-auto py-2 pr-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION LOGIC & COMPLETE QUESTION BANK
+       ========================================================================== -->
+  <script>
+    /* ========================================================================
+       1. COMPLETE QUESTION BANK (100% OF UPLOADED WORKSHEETS)
+       ======================================================================== */
+    const SECTIONS = [
+      { id: 'ch6-mc', shortTitle: 'Ch.6 Part A: MC (25)', title: 'Chapter 6 — Part A: Multiple Choice' },
+      { id: 'ch6-tf', shortTitle: 'Ch.6 Part B: T/F (10)', title: 'Chapter 6 — Part B: True or False' },
+      { id: 'ch6-match', shortTitle: 'Ch.6 Part C: Matching (8)', title: 'Chapter 6 — Part C: Matching' },
+      { id: 'ch6-case', shortTitle: 'Ch.6 Part D: Case Studies (8)', title: 'Chapter 6 — Part D: Case Studies' },
+      { id: 'fw-mc', shortTitle: 'Fresh Water A: MC (5)', title: 'Uses of Fresh Water — Part A: Multiple Choice' },
+      { id: 'fw-tf', shortTitle: 'Fresh Water B: T/F (5)', title: 'Uses of Fresh Water — Part B: True or False' }
+    ];
+
+    const QUESTIONS = [
+      /* ----------------------------------------------------------------------
+         SECTION 1: CHAPTER 6 — PART A: MULTIPLE CHOICE (25 QUESTIONS)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'ch6-mc-1', section: 'ch6-mc', num: 1, type: 'mc',
+        prompt: 'Which statement best defines a biome?',
+        options: [
+          'A single pond and all the organisms living in it',
+          'A group of terrestrial ecosystems that share similar biotic and abiotic conditions',
+          'The area of land drained by a river and its tributaries',
+          "Day-to-day conditions in Earth's atmosphere"
+        ],
+        answer: 1,
+        explanation: 'Biomes are large groups of terrestrial ecosystems that share similar climate (abiotic) and characteristic organisms (biotic).'
+      },
+      {
+        id: 'ch6-mc-2', section: 'ch6-mc', num: 2, type: 'mc',
+        prompt: 'Taiga is another name for which biome?',
+        options: ['Tundra', 'Chaparral', 'Boreal forest', 'Temperate grassland'],
+        answer: 2,
+        explanation: 'The boreal forest, dominated by coniferous trees across northern latitudes, is also known as the taiga.'
+      },
+      {
+        id: 'ch6-mc-3', section: 'ch6-mc', num: 3, type: 'mc',
+        prompt: 'What is the difference between climate and weather?',
+        options: [
+          'Climate is day-to-day conditions; weather is long-term averages',
+          'Climate is long-term average conditions; weather is day-to-day conditions',
+          'Climate only includes temperature; weather only includes precipitation',
+          'There is no difference between them'
+        ],
+        answer: 1,
+        explanation: 'Climate describes average temperature and precipitation over long periods, whereas weather is day-to-day atmospheric conditions.'
+      },
+      {
+        id: 'ch6-mc-4', section: 'ch6-mc', num: 4, type: 'mc',
+        prompt: "A climatograph summarizes an area's:",
+        options: [
+          'Average monthly temperature and precipitation',
+          'Number of species per square kilometer',
+          'Soil nutrients and pH',
+          'Daily wind speed and direction'
+        ],
+        answer: 0,
+        explanation: 'Climatographs plot an area’s average monthly temperature (line) and precipitation (bars).'
+      },
+      {
+        id: 'ch6-mc-5', section: 'ch6-mc', num: 5, type: 'mc',
+        prompt: 'Net primary production is best described as:',
+        options: [
+          'The total rate at which producers carry out photosynthesis',
+          'The energy lost as heat by consumers',
+          'The biomass that remains after producers use some energy for cellular respiration',
+          'The amount of salt dissolved in water'
+        ],
+        answer: 2,
+        explanation: 'Net primary production (NPP) is the organic matter (biomass) left over after primary producers carry out cellular respiration.'
+      },
+      {
+        id: 'ch6-mc-6', section: 'ch6-mc', num: 6, type: 'mc',
+        prompt: 'Which type of biome generally has the HIGHEST net primary productivity?',
+        options: ['Cold and dry', 'Cold and wet', 'Warm and dry', 'Warm and wet'],
+        answer: 3,
+        explanation: 'Warm, wet biomes (like tropical rain forests) maximize photosynthesis and thus have the highest net primary productivity.'
+      },
+      {
+        id: 'ch6-mc-7', section: 'ch6-mc', num: 7, type: 'mc',
+        prompt: 'A tropical rain forest receives at least how much precipitation per year?',
+        options: ['25 cm', '50 cm', '1 m', '2 m'],
+        answer: 3,
+        explanation: 'Tropical rain forests experience year-round warm temperatures and at least 2 meters (6.6 ft) of rain annually.'
+      },
+      {
+        id: 'ch6-mc-8', section: 'ch6-mc', num: 8, type: 'mc',
+        prompt: 'Despite its huge plant diversity, the soil of a tropical rain forest is generally:',
+        options: ['Nutrient-poor', 'Frozen year-round', 'Extremely rich in nutrients', 'Highly acidic and salty'],
+        answer: 0,
+        explanation: 'Rapid decomposition and fast uptake by dense vegetation leave tropical rain forest soils surprisingly nutrient-poor.'
+      },
+      {
+        id: 'ch6-mc-9', section: 'ch6-mc', num: 9, type: 'mc',
+        prompt: 'Epiphytes are plants that:',
+        options: [
+          'Store water in thick stems',
+          'Grow high on other plants to reach sunlight without touching the soil',
+          'Require fire to germinate',
+          'Live only in the open ocean'
+        ],
+        answer: 1,
+        explanation: 'Epiphytes (such as orchids and bromeliads) grow perched on tall trees to access sunlight in the rain forest canopy.'
+      },
+      {
+        id: 'ch6-mc-10', section: 'ch6-mc', num: 10, type: 'mc',
+        prompt: 'Most trees in a tropical dry forest are deciduous, which means they:',
+        options: [
+          'Produce seed-bearing cones',
+          'Have needles all year',
+          'Lose their leaves and stop photosynthesis for part of the year',
+          'Grow only in permafrost'
+        ],
+        answer: 2,
+        explanation: 'Deciduous trees shed their leaves and halt photosynthesis during the dry season to conserve water.'
+      },
+      {
+        id: 'ch6-mc-11', section: 'ch6-mc', num: 11, type: 'mc',
+        prompt: 'In a savanna, tree growth is limited mainly by:',
+        options: [
+          'Frequent fires and strong winds',
+          'Permafrost and cold temperatures',
+          'Heavy rainfall all year',
+          'Salty soil'
+        ],
+        answer: 0,
+        explanation: 'Frequent fires, strong winds, and seasonal rainfall prevent dense forests from forming in savannas.'
+      },
+      {
+        id: 'ch6-mc-12', section: 'ch6-mc', num: 12, type: 'mc',
+        prompt: 'A desert receives less than how much precipitation per year?',
+        options: ['2 m', '1 m', '25 cm', '75 cm'],
+        answer: 2,
+        explanation: 'Deserts are defined by extreme aridity, receiving less than 25 cm (9.8 in.) of precipitation per year.'
+      },
+      {
+        id: 'ch6-mc-13', section: 'ch6-mc', num: 13, type: 'mc',
+        prompt: 'Which adaptation is typical of desert animals?',
+        options: [
+          'Hibernating through long, snowy winters',
+          'Being nocturnal and getting most of their water from food',
+          'Living only in tree canopies',
+          'Having thick fur and small extremities'
+        ],
+        answer: 1,
+        explanation: 'Desert animals avoid daytime heat by being nocturnal and obtain most of their moisture directly from the food they eat.'
+      },
+      {
+        id: 'ch6-mc-14', section: 'ch6-mc', num: 14, type: 'mc',
+        prompt: 'The largest area of temperate rain forest is found in:',
+        options: [
+          'Central Africa',
+          'The Amazon basin',
+          'The Pacific Northwest of the United States',
+          'Antarctica'
+        ],
+        answer: 2,
+        explanation: 'The Pacific Northwest of North America holds the largest expanse of temperate rain forest.'
+      },
+      {
+        id: 'ch6-mc-15', section: 'ch6-mc', num: 15, type: 'mc',
+        prompt: 'Why is the soil in a temperate forest rich in nutrients?',
+        options: [
+          'Frequent floods bring salt',
+          'Annual leaf drop from deciduous trees adds organic matter',
+          'Permafrost preserves dead matter',
+          'Fires burn away all plants each year'
+        ],
+        answer: 1,
+        explanation: 'Every autumn, broad-leafed deciduous trees shed leaves that decompose and enrich the soil with organic nutrients.'
+      },
+      {
+        id: 'ch6-mc-16', section: 'ch6-mc', num: 16, type: 'mc',
+        prompt: 'Grasses survive droughts, fires, and grazing in temperate grasslands because they:',
+        options: [
+          'Grow from their base',
+          'Have very tall trunks',
+          'Store water in their spines',
+          'Lose their leaves in winter'
+        ],
+        answer: 0,
+        explanation: 'Because prairie grasses grow from their base (meristem near the ground), they quickly regrow after fire, drought, or grazing.'
+      },
+      {
+        id: 'ch6-mc-17', section: 'ch6-mc', num: 17, type: 'mc',
+        prompt: "What has happened to most of the world's temperate grasslands?",
+        options: [
+          'They have become deserts',
+          'They have been converted to farmland',
+          'They have been flooded to form wetlands',
+          'They have been covered by forests'
+        ],
+        answer: 1,
+        explanation: 'Due to their deep, nutrient-rich soils, most temperate grasslands have been plowed and converted into agricultural farmland.'
+      },
+      {
+        id: 'ch6-mc-18', section: 'ch6-mc', num: 18, type: 'mc',
+        prompt: 'Which climate describes the chaparral?',
+        options: [
+          'Cold, dark winters and cool summers',
+          'Warm all year with heavy rain',
+          'Mild, wet winters and warm, dry summers',
+          'Even precipitation with hot summers and cold winters'
+        ],
+        answer: 2,
+        explanation: 'Chaparral (Mediterranean climate) features mild, wet winters and prolonged warm, dry summers.'
+      },
+      {
+        id: 'ch6-mc-19', section: 'ch6-mc', num: 19, type: 'mc',
+        prompt: 'Year-round animals in the boreal forest tend to have:',
+        options: [
+          'Large ears to release heat',
+          'Thick insulation and small extremities to keep heat',
+          'Gills to breathe in wetlands',
+          'Waxy coatings on their skin'
+        ],
+        answer: 1,
+        explanation: 'Thick fur/feathers and compact extremities (ears, tails) minimize heat loss during long, frigid boreal winters.'
+      },
+      {
+        id: 'ch6-mc-20', section: 'ch6-mc', num: 20, type: 'mc',
+        prompt: 'Permafrost is a key characteristic of which biome?',
+        options: ['Savanna', 'Temperate forest', 'Chaparral', 'Tundra'],
+        answer: 3,
+        explanation: 'Permafrost—a layer of permanently frozen underground soil—defines the Arctic tundra and prevents deep tree roots.'
+      },
+      {
+        id: 'ch6-mc-21', section: 'ch6-mc', num: 21, type: 'mc',
+        prompt: 'How do mountain communities compare to biomes?',
+        options: [
+          'Mountain communities change with elevation, similar to how biomes change with latitude',
+          'Mountains contain only one community type',
+          'Mountains are classified as a separate biome',
+          'Mountain communities never change'
+        ],
+        answer: 0,
+        explanation: 'Climbing a mountain mimics traveling toward the poles: temperature drops and communities shift with elevation just as biomes shift with latitude.'
+      },
+      {
+        id: 'ch6-mc-22', section: 'ch6-mc', num: 22, type: 'mc',
+        prompt: 'Freshwater ecosystems have a salinity of less than:',
+        options: ['0.5 ppt', '5 ppt', '35 ppt', '50 ppt'],
+        answer: 0,
+        explanation: 'Freshwater ecosystems contain less than 0.5 parts per thousand (ppt) of dissolved salts.'
+      },
+      {
+        id: 'ch6-mc-23', section: 'ch6-mc', num: 23, type: 'mc',
+        prompt: 'A coastal estuary is classified as which type of water?',
+        options: ['Fresh water', 'Salt water only', 'Brackish', 'Frozen'],
+        answer: 2,
+        explanation: 'Where rivers meet the sea, fresh water mixes with ocean salt water to form brackish water.'
+      },
+      {
+        id: 'ch6-mc-24', section: 'ch6-mc', num: 24, type: 'mc',
+        prompt: 'A watershed is:',
+        options: [
+          'A wetland that floods year-round',
+          'The area of land drained by a river and its tributaries',
+          'The deepest part of the ocean',
+          'A shallow zone along the shore of a lake'
+        ],
+        answer: 1,
+        explanation: 'A watershed encompasses all land from which precipitation drains into a particular river system and its tributaries.'
+      },
+      {
+        id: 'ch6-mc-25', section: 'ch6-mc', num: 25, type: 'mc',
+        prompt: 'Which ocean zone holds over 90% of ocean water but has low productivity because little light penetrates it?',
+        options: ['Intertidal zone', 'Neritic zone', 'Littoral zone', 'Open ocean zone'],
+        answer: 3,
+        explanation: 'The open-ocean zone contains over 90% of Earth’s ocean water, but most of it lies in dark aphotic depths with low productivity.'
+      },
+
+      /* ----------------------------------------------------------------------
+         SECTION 2: CHAPTER 6 — PART B: TRUE OR FALSE (10 QUESTIONS)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'ch6-tf-1', section: 'ch6-tf', num: 1, type: 'tf',
+        prompt: 'Weather describes the average conditions of an area over long periods of time.',
+        answer: false,
+        explanation: 'False — That describes climate. Weather is the day-to-day condition of Earth’s atmosphere.'
+      },
+      {
+        id: 'ch6-tf-2', section: 'ch6-tf', num: 2, type: 'tf',
+        prompt: 'Warm, wet biomes generally have higher net primary productivity than cold, dry biomes.',
+        answer: true,
+        explanation: 'True — Abundant warmth and moisture accelerate photosynthesis and biomass accumulation.'
+      },
+      {
+        id: 'ch6-tf-3', section: 'ch6-tf', num: 3, type: 'tf',
+        prompt: 'Tropical rain forest plants tend to have small leaves and very deep roots.',
+        answer: false,
+        explanation: 'False — Tropical rain forest plants tend to have large, flat leaves (to capture light) and shallow roots (to absorb nutrients near the surface).'
+      },
+      {
+        id: 'ch6-tf-4', section: 'ch6-tf', num: 4, type: 'tf',
+        prompt: 'A savanna receives more precipitation than a tropical dry forest.',
+        answer: false,
+        explanation: 'False — A savanna receives less precipitation than a tropical dry forest, though more than a desert.'
+      },
+      {
+        id: 'ch6-tf-5', section: 'ch6-tf', num: 5, type: 'tf',
+        prompt: 'Some chaparral plants require fire in order to germinate.',
+        answer: true,
+        explanation: 'True — Many chaparral shrubs have fire-activated seeds that germinate only after intense heat or smoke.'
+      },
+      {
+        id: 'ch6-tf-6', section: 'ch6-tf', num: 6, type: 'tf',
+        prompt: 'The boreal forest has very high species diversity.',
+        answer: false,
+        explanation: 'False — Harsh winters and acidic, nutrient-poor soils result in low species diversity in the boreal forest.'
+      },
+      {
+        id: 'ch6-tf-7', section: 'ch6-tf', num: 7, type: 'tf',
+        prompt: "Polar ice is classified as one of Earth's major biomes.",
+        answer: false,
+        explanation: 'False — Polar ice and mountains are not classified as major terrestrial biomes.'
+      },
+      {
+        id: 'ch6-tf-8', section: 'ch6-tf', num: 8, type: 'tf',
+        prompt: 'Wetlands help prevent flooding, recharge aquifers, and filter pollutants.',
+        answer: true,
+        explanation: 'True — Wetlands act like natural sponges and water purifiers while providing vital wildlife habitat.'
+      },
+      {
+        id: 'ch6-tf-9', section: 'ch6-tf', num: 9, type: 'tf',
+        prompt: 'Salt marshes and mangrove forests are two of the most productive ecosystems on Earth.',
+        answer: true,
+        explanation: 'True — Nutrient-rich estuary waters support extraordinarily high primary productivity in salt marshes and mangroves.'
+      },
+      {
+        id: 'ch6-tf-10', section: 'ch6-tf', num: 10, type: 'tf',
+        prompt: 'Ocean currents are driven by differences in water temperature and density, wind, and gravity.',
+        answer: true,
+        explanation: 'True — Surface winds, gravity, and thermohaline (temperature and salinity/density) differences circulate ocean water globally.'
+      },
+
+      /* ----------------------------------------------------------------------
+         SECTION 3: CHAPTER 6 — PART C: MATCHING (8 TERMS)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'ch6-match-1', section: 'ch6-match', num: 1, type: 'match',
+        prompt: 'Match Term #1: Permafrost',
+        term: 'Permafrost',
+        options: [
+          'A. The amount of dissolved salt present in water',
+          'B. The rate at which primary producers carry out photosynthesis',
+          'C. Underground soil that stays frozen year-round',
+          'D. A plant that grows high on another plant to reach sunlight',
+          'E. The area of land drained by a river and its tributaries',
+          'F. Where a river flows into the ocean or an inland sea',
+          "G. A diagram of an area's average monthly temperature and precipitation",
+          'H. Describes trees that lose their leaves for part of the year'
+        ],
+        answer: 2, // C
+        explanation: '1 - C: Permafrost is underground soil in the tundra that remains frozen year-round.'
+      },
+      {
+        id: 'ch6-match-2', section: 'ch6-match', num: 2, type: 'match',
+        prompt: 'Match Term #2: Estuary',
+        term: 'Estuary',
+        options: [
+          'A. The amount of dissolved salt present in water',
+          'B. The rate at which primary producers carry out photosynthesis',
+          'C. Underground soil that stays frozen year-round',
+          'D. A plant that grows high on another plant to reach sunlight',
+          'E. The area of land drained by a river and its tributaries',
+          'F. Where a river flows into the ocean or an inland sea',
+          "G. A diagram of an area's average monthly temperature and precipitation",
+          'H. Describes trees that lose their leaves for part of the year'
+        ],
+        answer: 5, // F
+        explanation: '2 - F: An estuary occurs where a freshwater river flows into the ocean or an inland sea.'
+      },
+      {
+        id: 'ch6-match-3', section: 'ch6-match', num: 3, type: 'match',
+        prompt: 'Match Term #3: Salinity',
+        term: 'Salinity',
+        options: [
+          'A. The amount of dissolved salt present in water',
+          'B. The rate at which primary producers carry out photosynthesis',
+          'C. Underground soil that stays frozen year-round',
+          'D. A plant that grows high on another plant to reach sunlight',
+          'E. The area of land drained by a river and its tributaries',
+          'F. Where a river flows into the ocean or an inland sea',
+          "G. A diagram of an area's average monthly temperature and precipitation",
+          'H. Describes trees that lose their leaves for part of the year'
+        ],
+        answer: 0, // A
+        explanation: '3 - A: Salinity measures the concentration of dissolved salts in water (in parts per thousand).'
+      },
+      {
+        id: 'ch6-match-4', section: 'ch6-match', num: 4, type: 'match',
+        prompt: 'Match Term #4: Climatograph',
+        term: 'Climatograph',
+        options: [
+          'A. The amount of dissolved salt present in water',
+          'B. The rate at which primary producers carry out photosynthesis',
+          'C. Underground soil that stays frozen year-round',
+          'D. A plant that grows high on another plant to reach sunlight',
+          'E. The area of land drained by a river and its tributaries',
+          'F. Where a river flows into the ocean or an inland sea',
+          "G. A diagram of an area's average monthly temperature and precipitation",
+          'H. Describes trees that lose their leaves for part of the year'
+        ],
+        answer: 6, // G
+        explanation: '4 - G: A climatograph diagrams an area’s average monthly temperature and precipitation.'
+      },
+      {
+        id: 'ch6-match-5', section: 'ch6-match', num: 5, type: 'match',
+        prompt: 'Match Term #5: Deciduous',
+        term: 'Deciduous',
+        options: [
+          'A. The amount of dissolved salt present in water',
+          'B. The rate at which primary producers carry out photosynthesis',
+          'C. Underground soil that stays frozen year-round',
+          'D. A plant that grows high on another plant to reach sunlight',
+          'E. The area of land drained by a river and its tributaries',
+          'F. Where a river flows into the ocean or an inland sea',
+          "G. A diagram of an area's average monthly temperature and precipitation",
+          'H. Describes trees that lose their leaves for part of the year'
+        ],
+        answer: 7, // H
+        explanation: '5 - H: Deciduous describes trees that shed their leaves seasonally.'
+      },
+      {
+        id: 'ch6-match-6', section: 'ch6-match', num: 6, type: 'match',
+        prompt: 'Match Term #6: Watershed',
+        term: 'Watershed',
+        options: [
+          'A. The amount of dissolved salt present in water',
+          'B. The rate at which primary producers carry out photosynthesis',
+          'C. Underground soil that stays frozen year-round',
+          'D. A plant that grows high on another plant to reach sunlight',
+          'E. The area of land drained by a river and its tributaries',
+          'F. Where a river flows into the ocean or an inland sea',
+          "G. A diagram of an area's average monthly temperature and precipitation",
+          'H. Describes trees that lose their leaves for part of the year'
+        ],
+        answer: 4, // E
+        explanation: '6 - E: A watershed is the entire land area drained by a river and its tributaries.'
+      },
+      {
+        id: 'ch6-match-7', section: 'ch6-match', num: 7, type: 'match',
+        prompt: 'Match Term #7: Epiphyte',
+        term: 'Epiphyte',
+        options: [
+          'A. The amount of dissolved salt present in water',
+          'B. The rate at which primary producers carry out photosynthesis',
+          'C. Underground soil that stays frozen year-round',
+          'D. A plant that grows high on another plant to reach sunlight',
+          'E. The area of land drained by a river and its tributaries',
+          'F. Where a river flows into the ocean or an inland sea',
+          "G. A diagram of an area's average monthly temperature and precipitation",
+          'H. Describes trees that lose their leaves for part of the year'
+        ],
+        answer: 3, // D
+        explanation: '7 - D: An epiphyte grows high on another plant to reach sunlight without touching the soil.'
+      },
+      {
+        id: 'ch6-match-8', section: 'ch6-match', num: 8, type: 'match',
+        prompt: 'Match Term #8: Gross primary production',
+        term: 'Gross primary production',
+        options: [
+          'A. The amount of dissolved salt present in water',
+          'B. The rate at which primary producers carry out photosynthesis',
+          'C. Underground soil that stays frozen year-round',
+          'D. A plant that grows high on another plant to reach sunlight',
+          'E. The area of land drained by a river and its tributaries',
+          'F. Where a river flows into the ocean or an inland sea',
+          "G. A diagram of an area's average monthly temperature and precipitation",
+          'H. Describes trees that lose their leaves for part of the year'
+        ],
+        answer: 1, // B
+        explanation: '8 - B: Gross primary production is the total rate at which primary producers carry out photosynthesis.'
+      },
+
+      /* ----------------------------------------------------------------------
+         SECTION 4: CHAPTER 6 — PART D: CASE STUDIES (2 PASSAGES, 8 QUESTIONS)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'ch6-case1-1', section: 'ch6-case', num: 1, type: 'case',
+        caseTitle: 'Case Study 1: Too Many Elephants?',
+        passage: 'In southern Africa, elephant populations dropped sharply because of hunting. After nature reserves and national parks were created, the elephants were protected and their numbers recovered strongly. Many of these parks are in savanna, a biome of grasses mixed with scattered groups of trees and a distinct rainy season. Today, some scientists worry that there are too many elephants in some parks. Elephants push over and strip trees, trample plants, and raid nearby farms. Local biodiversity in some areas appears to be declining. Park managers are considering three options: moving elephants to other areas, sterilizing them to reduce births, or culling (removing) some animals.',
+        prompt: 'Case Study 1 — Q1: Describe two characteristics of the savanna biome where these elephants live.',
+        modelAnswer: 'Any two: grasses mixed with scattered groups of trees; less rain than tropical dry forest but more than desert; a distinct rainy season; frequent fires and strong winds; plants with deep roots, thick bark, and waxy leaves.',
+        explanation: 'Key rubric points: (1) Grasses with scattered groups of trees, (2) Distinct rainy season / frequent fires & strong winds.'
+      },
+      {
+        id: 'ch6-case1-2', section: 'ch6-case', num: 2, type: 'case',
+        caseTitle: 'Case Study 1: Too Many Elephants?',
+        passage: 'In southern Africa, elephant populations dropped sharply because of hunting. After nature reserves and national parks were created, the elephants were protected and their numbers recovered strongly. Many of these parks are in savanna, a biome of grasses mixed with scattered groups of trees and a distinct rainy season. Today, some scientists worry that there are too many elephants in some parks. Elephants push over and strip trees, trample plants, and raid nearby farms. Local biodiversity in some areas appears to be declining. Park managers are considering three options: moving elephants to other areas, sterilizing them to reduce births, or culling (removing) some animals.',
+        prompt: 'Case Study 1 — Q2: Savanna trees are already limited by fires and strong winds. Explain how a large elephant population could change the balance between grasses and trees.',
+        modelAnswer: 'Trees are already few because of fires and wind. Elephants push over and strip even more trees, so the savanna shifts toward open grassland. Animals that depend on trees for food or shelter decline, lowering biodiversity.',
+        explanation: 'Elephants destroy the few scattered trees faster than they regrow, turning woodland savanna into open grassland and reducing tree-dependent species.'
+      },
+      {
+        id: 'ch6-case1-3', section: 'ch6-case', num: 3, type: 'case',
+        caseTitle: 'Case Study 1: Too Many Elephants?',
+        passage: 'In southern Africa, elephant populations dropped sharply because of hunting. After nature reserves and national parks were created, the elephants were protected and their numbers recovered strongly. Many of these parks are in savanna, a biome of grasses mixed with scattered groups of trees and a distinct rainy season. Today, some scientists worry that there are too many elephants in some parks. Elephants push over and strip trees, trample plants, and raid nearby farms. Local biodiversity in some areas appears to be declining. Park managers are considering three options: moving elephants to other areas, sterilizing them to reduce births, or culling (removing) some animals.',
+        prompt: 'Case Study 1 — Q3: Many savanna animals migrate to find water. Explain why fences around a park might make elephant overpopulation worse.',
+        modelAnswer: 'Savanna animals normally migrate to find water and food. Fences stop elephants from moving away, so they stay in one area, eat all the plants there, and the damage builds up.',
+        explanation: 'Fences block natural seasonal migration routes, concentrating elephants in one confined area where overgrazing and tree damage accumulate.'
+      },
+      {
+        id: 'ch6-case1-4', section: 'ch6-case', num: 4, type: 'case',
+        caseTitle: 'Case Study 1: Too Many Elephants?',
+        passage: 'In southern Africa, elephant populations dropped sharply because of hunting. After nature reserves and national parks were created, the elephants were protected and their numbers recovered strongly. Many of these parks are in savanna, a biome of grasses mixed with scattered groups of trees and a distinct rainy season. Today, some scientists worry that there are too many elephants in some parks. Elephants push over and strip trees, trample plants, and raid nearby farms. Local biodiversity in some areas appears to be declining. Park managers are considering three options: moving elephants to other areas, sterilizing them to reduce births, or culling (removing) some animals.',
+        prompt: 'Case Study 1 — Q4: Choose ONE control option (moving, sterilizing, or culling). Give one advantage and one disadvantage of that option.',
+        modelAnswer: 'Moving: Advantage — no animals killed; Disadvantage — costly and may move the problem elsewhere. Sterilizing: Advantage — humane and lowers future births; Disadvantage — slow to reduce current numbers and expensive. Culling: Advantage — reduces numbers quickly; Disadvantage — ethically controversial and kills animals.',
+        explanation: 'Evaluate trade-offs across ecological speed, financial cost, and animal welfare.'
+      },
+      {
+        id: 'ch6-case2-1', section: 'ch6-case', num: 5, type: 'case',
+        caseTitle: 'Case Study 2: The Mangrove Estuary',
+        passage: 'A small coastal town sits where a creek meets the sea. Along the creek is a mangrove forest. The water here is a mix of fresh water from the land and salt water from the sea. Twice a day, the tides raise and lower the water level, and the salinity and temperature change a lot. The mangroves give shelter to young fish, crabs, and birds. During storms, the dense roots slow down waves and hold the soil in place. A developer now wants to clear half of the mangrove forest to build a beach resort. The town council must decide whether to approve the project.',
+        prompt: 'Case Study 2 — Q1: What type of ecosystem is described in the passage? Classify its water based on salinity.',
+        modelAnswer: 'A coastal estuary (with a mangrove forest). Its water is brackish, which is a mix of fresh water and salt water.',
+        explanation: 'Ecosystem: Coastal estuary (mangrove forest). Salinity classification: Brackish water.'
+      },
+      {
+        id: 'ch6-case2-2', section: 'ch6-case', num: 6, type: 'case',
+        caseTitle: 'Case Study 2: The Mangrove Estuary',
+        passage: 'A small coastal town sits where a creek meets the sea. Along the creek is a mangrove forest. The water here is a mix of fresh water from the land and salt water from the sea. Twice a day, the tides raise and lower the water level, and the salinity and temperature change a lot. The mangroves give shelter to young fish, crabs, and birds. During storms, the dense roots slow down waves and hold the soil in place. A developer now wants to clear half of the mangrove forest to build a beach resort. The town council must decide whether to approve the project.',
+        prompt: 'Case Study 2 — Q2: Organisms in this ecosystem face wide changes in salinity and temperature. Explain why this makes living here challenging.',
+        modelAnswer: 'Organisms must tolerate a wide range of salinity and temperature that changes with the tides twice every day. Few species have the specialized adaptations needed to handle such rapid, large fluctuations.',
+        explanation: 'Daily tidal cycles rapidly shift salt concentration and water temperature, creating physiological stress that only specialized organisms survive.'
+      },
+      {
+        id: 'ch6-case2-3', section: 'ch6-case', num: 7, type: 'case',
+        caseTitle: 'Case Study 2: The Mangrove Estuary',
+        passage: 'A small coastal town sits where a creek meets the sea. Along the creek is a mangrove forest. The water here is a mix of fresh water from the land and salt water from the sea. Twice a day, the tides raise and lower the water level, and the salinity and temperature change a lot. The mangroves give shelter to young fish, crabs, and birds. During storms, the dense roots slow down waves and hold the soil in place. A developer now wants to clear half of the mangrove forest to build a beach resort. The town council must decide whether to approve the project.',
+        prompt: 'Case Study 2 — Q3: Identify two ecosystem services the mangroves provide to the town.',
+        modelAnswer: 'Any two: habitat and nursery shelter for young fish, crabs, and birds; coastal protection from storm waves and flooding; holding soil in place and preventing erosion.',
+        explanation: 'Mangroves provide nursery habitats, storm surge/wave buffering, and shoreline erosion control.'
+      },
+      {
+        id: 'ch6-case2-4', section: 'ch6-case', num: 8, type: 'case',
+        caseTitle: 'Case Study 2: The Mangrove Estuary',
+        passage: 'A small coastal town sits where a creek meets the sea. Along the creek is a mangrove forest. The water here is a mix of fresh water from the land and salt water from the sea. Twice a day, the tides raise and lower the water level, and the salinity and temperature change a lot. The mangroves give shelter to young fish, crabs, and birds. During storms, the dense roots slow down waves and hold the soil in place. A developer now wants to clear half of the mangrove forest to build a beach resort. The town council must decide whether to approve the project.',
+        prompt: 'Case Study 2 — Q4: Predict two effects on the town and the local ecosystem if half of the mangrove forest is cleared. Use evidence from the passage.',
+        modelAnswer: 'Any two with evidence: (1) Fewer young fish, crabs, and birds because their mangrove nursery shelter is cleared; (2) Worse storm wave damage and coastal flooding because fewer dense roots remain to slow waves; (3) Increased shoreline soil erosion along the creek without roots holding soil.',
+        explanation: 'Cite direct evidence from the passage: loss of shelter reduces fish/crab/bird populations, and loss of dense roots increases wave damage and soil erosion.'
+      },
+
+      /* ----------------------------------------------------------------------
+         SECTION 5: USES OF FRESH WATER — PART A: MULTIPLE CHOICE (5 QUESTIONS)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'fw-mc-1', section: 'fw-mc', num: 1, type: 'mc',
+        prompt: 'Which human activity uses the largest share of fresh water worldwide?',
+        options: [
+          'Industry',
+          'Household use',
+          'Agriculture (irrigating crops and raising livestock)',
+          'Recreation'
+        ],
+        answer: 2,
+        explanation: 'Agriculture accounts for approximately 70% (7 out of every 10 liters) of all fresh water withdrawn worldwide.'
+      },
+      {
+        id: 'fw-mc-2', section: 'fw-mc', num: 2, type: 'mc',
+        prompt: 'Which of the following is an example of domestic (household) water use?',
+        options: [
+          'Drinking, cooking, and bathing',
+          'Irrigating a wheat field',
+          'Cooling a power plant',
+          'Manufacturing paper'
+        ],
+        answer: 0,
+        explanation: 'Domestic water use includes everyday household activities such as drinking, cooking, bathing, flushing toilets, and cleaning.'
+      },
+      {
+        id: 'fw-mc-3', section: 'fw-mc', num: 3, type: 'mc',
+        prompt: 'How does a hydroelectric power plant use fresh water?',
+        options: [
+          'It burns water as fuel',
+          'It removes salt from water',
+          'It uses water to irrigate crops',
+          'It uses flowing water to turn turbines that generate electricity'
+        ],
+        answer: 3,
+        explanation: 'Hydroelectric plants harness the kinetic energy of moving water to spin turbines connected to electricity generators; nothing is burned.'
+      },
+      {
+        id: 'fw-mc-4', section: 'fw-mc', num: 4, type: 'mc',
+        prompt: 'Which is an example of industrial water use?',
+        options: [
+          'Watering a home garden',
+          'Cooling machines and making products in a factory',
+          'Swimming in a lake',
+          'Washing dishes at home'
+        ],
+        answer: 1,
+        explanation: 'Industry uses about 19% of global fresh water for cooling machinery/power plants and manufacturing goods like paper, steel, and drinks.'
+      },
+      {
+        id: 'fw-mc-5', section: 'fw-mc', num: 5, type: 'mc',
+        prompt: 'A farmer wants to irrigate crops while wasting as little water as possible. Which method should the farmer choose?',
+        options: [
+          'Flooding the whole field',
+          'Sprinklers running at midday',
+          'Drip irrigation that delivers water directly to the roots',
+          'Leaving a hose running in the field'
+        ],
+        answer: 2,
+        explanation: 'Drip irrigation delivers water slowly and directly to plant roots, drastically reducing evaporation and runoff compared to flood irrigation.'
+      },
+
+      /* ----------------------------------------------------------------------
+         SECTION 6: USES OF FRESH WATER — PART B: TRUE OR FALSE (5 QUESTIONS)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'fw-tf-1', section: 'fw-tf', num: 1, type: 'tf',
+        prompt: 'Agriculture uses more fresh water than any other human activity worldwide.',
+        answer: true,
+        explanation: 'True — Agriculture uses ~70% of global freshwater withdrawals.'
+      },
+      {
+        id: 'fw-tf-2', section: 'fw-tf', num: 2, type: 'tf',
+        prompt: "Most of Earth's water is fresh water that people can use directly.",
+        answer: false,
+        explanation: 'False — About 97% of Earth’s water is salt water in oceans, and 2/3 of the remaining 3% fresh water is frozen in glaciers and ice caps.'
+      },
+      {
+        id: 'fw-tf-3', section: 'fw-tf', num: 3, type: 'tf',
+        prompt: 'Many power plants use fresh water to cool their equipment.',
+        answer: true,
+        explanation: 'True — Cooling hot machinery in power plants and factories is a primary industrial water use.'
+      },
+      {
+        id: 'fw-tf-4', section: 'fw-tf', num: 4, type: 'tf',
+        prompt: 'Hydroelectric power plants burn water to produce electricity.',
+        answer: false,
+        explanation: 'False — Hydroelectric plants use the energy of flowing water to turn turbines; nothing is burned.'
+      },
+      {
+        id: 'fw-tf-5', section: 'fw-tf', num: 5, type: 'tf',
+        prompt: 'Drip irrigation wastes more water than flood irrigation.',
+        answer: false,
+        explanation: 'False — Drip irrigation saves water by targeting plant roots directly, whereas flood irrigation wastes large amounts through evaporation and runoff.'
+      }
+    ];
+
+    /* ========================================================================
+       2. APPLICATION STATE
+       ======================================================================== */
+    const state = {
+      started: false,
+      currentIndex: 0,
+      filteredIndices: null, // null = all 61 questions, or array of indices
+      answers: {},           // { questionId: selectedValue }
+      checked: {},           // { questionId: boolean } (whether feedback has been revealed)
+      caseSelfGrades: {},    // { questionId: 'correct' | 'review' }
+      flagged: {},           // { questionId: boolean }
+      streak: 0,
+      bestStreak: 0,
+      timerSeconds: 0,
+      timerInterval: null,
+      flashcardMode: false,
+      flashcardFlipped: false,
+      masteredCards: {},
+      settings: {
+        theme: 'burgundy',
+        instantFeedback: true,
+        autoAdvance: false,
+        sound: true,
+        fontScale: 'md'
+      }
+    };
+
+    /* ========================================================================
+       3. WEB AUDIO API SYNTHESIZER (Zero External Audio Files)
+       ======================================================================== */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.settings.sound) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(300, now + 0.055);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.22);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'start') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(392, now);
+          osc.frequency.exponentialRampToValueAtTime(784, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {
+        // Ignore audio context restrictions if blocked
+      }
+    }
+
+    /* ========================================================================
+       4. PERSISTENCE (LocalStorage) & INITIALIZATION
+       ======================================================================== */
+    function saveState() {
+      try {
+        const payload = {
+          answers: state.answers,
+          checked: state.checked,
+          caseSelfGrades: state.caseSelfGrades,
+          flagged: state.flagged,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          masteredCards: state.masteredCards,
+          settings: state.settings
+        };
+        localStorage.setItem('env_sci_revision_v1', JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('env_sci_revision_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.answers = parsed.answers || {};
+          state.checked = parsed.checked || {};
+          state.caseSelfGrades = parsed.caseSelfGrades || {};
+          state.flagged = parsed.flagged || {};
+          state.streak = parsed.streak || 0;
+          state.bestStreak = parsed.bestStreak || 0;
+          state.masteredCards = parsed.masteredCards || {};
+          if (parsed.settings) {
+            state.settings = { ...state.settings, ...parsed.settings };
+          }
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applySettingsToUI();
+      renderSectionTabs();
+      updateProgressHUD();
+    });
+
+    /* ========================================================================
+       5. NAVIGATION & SCREEN TRANSITIONS
+       ======================================================================== */
+    function getActiveIndices() {
+      return state.filteredIndices || QUESTIONS.map((_, idx) => idx);
+    }
+
+    function getCurrentQuestion() {
+      const indices = getActiveIndices();
+      const qIdx = indices[state.currentIndex] ?? 0;
+      return QUESTIONS[qIdx];
+    }
+
+    function startWorksheet() {
+      playTone('start');
+      state.started = true;
+      const landing = document.getElementById('landing-screen');
+      const workspace = document.getElementById('workspace-screen');
+
+      landing.style.opacity = '0';
+      landing.style.transform = 'translateY(-18px) scale(0.98)';
+      landing.style.transition = 'opacity 0.38s ease, transform 0.38s ease';
+
+      setTimeout(() => {
+        landing.classList.add('hidden');
+        workspace.classList.remove('hidden');
+        workspace.classList.add('animate-slide-up');
+        startTimer();
+        renderCurrentQuestion('right');
+        updateProgressHUD();
+      }, 320);
+    }
+
+    function returnToLanding() {
+      playTone('click');
+      state.started = false;
+      document.getElementById('workspace-screen').classList.add('hidden');
+      const landing = document.getElementById('landing-screen');
+      landing.classList.remove('hidden');
+      landing.style.opacity = '1';
+      landing.style.transform = 'none';
+    }
+
+    function startTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (!state.started) return;
+        state.timerSeconds++;
+        const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+        const secs = String(state.timerSeconds % 60).padStart(2, '0');
+        const formatted = `${mins}:${secs}`;
+        const el1 = document.getElementById('timer-display');
+        const el2 = document.getElementById('mobile-timer-display');
+        if (el1) el1.textContent = formatted;
+        if (el2) el2.textContent = formatted;
+      }, 1000);
+    }
+
+    /* ========================================================================
+       6. SECTION TABS & RENDERING QUESTIONS
+       ======================================================================== */
+    function renderSectionTabs() {
+      const container = document.getElementById('section-tabs');
+      const currentQ = getCurrentQuestion();
+
+      container.innerHTML = SECTIONS.map(sec => {
+        const secQuestions = QUESTIONS.filter(q => q.section === sec.id);
+        const answeredCount = secQuestions.filter(q => isQuestionAnswered(q)).length;
+        const isActive = currentQ && currentQ.section === sec.id;
+
+        return `
+          <button onclick="jumpToSection('${sec.id}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${isActive ? 'shadow-md scale-[1.02]' : 'opacity-75 hover:opacity-100'}"
+            style="${isActive
+              ? 'background: var(--accent); color: var(--accent-contrast);'
+              : 'background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border);'}">
+            <span>${sec.shortTitle}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono-key" style="background: rgba(0,0,0,0.2);">
+              ${answeredCount}/${secQuestions.length}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToSection(sectionId) {
+      playTone('click');
+      if (state.filteredIndices) {
+        state.filteredIndices = null;
+        document.getElementById('filter-banner').classList.add('hidden');
+      }
+      document.getElementById('results-screen').classList.add('hidden');
+      if (state.flashcardMode) {
+        toggleFlashcardMode(false);
+      } else {
+        document.getElementById('question-stage').classList.remove('hidden');
+      }
+
+      const targetIdx = QUESTIONS.findIndex(q => q.section === sectionId);
+      if (targetIdx !== -1) {
+        state.currentIndex = targetIdx;
+        renderCurrentQuestion('right');
+      }
+    }
+
+    function isQuestionAnswered(q) {
+      if (q.type === 'case') {
+        return Boolean(state.caseSelfGrades[q.id]) || (state.answers[q.id] && state.answers[q.id].trim().length > 0);
+      }
+      return state.answers[q.id] !== undefined;
+    }
+
+    function renderCurrentQuestion(direction = 'right') {
+      const indices = getActiveIndices();
+      if (indices.length === 0) {
+        clearQuestionFilter();
+        return;
+      }
+      if (state.currentIndex >= indices.length) state.currentIndex = indices.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const q = getCurrentQuestion();
+      const secObj = SECTIONS.find(s => s.id === q.section);
+      const container = document.getElementById('question-card-container');
+      const isFlagged = Boolean(state.flagged[q.id]);
+      const animClass = direction === 'left' ? 'animate-enter-left' : 'animate-enter-right';
+
+      let bodyHtml = '';
+
+      if (q.type === 'mc' || q.type === 'match') {
+        bodyHtml = renderMultipleChoiceOrMatching(q);
+      } else if (q.type === 'tf') {
+        bodyHtml = renderTrueFalse(q);
+      } else if (q.type === 'case') {
+        bodyHtml = renderCaseStudy(q);
+      }
+
+      container.innerHTML = `
+        <div class="glass-surface rounded-3xl p-5 sm:p-8 shadow-2xl ${animClass}" style="border-color: var(--border-strong);">
+          <!-- Top Meta Row -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider" style="background: var(--accent); color: var(--accent-contrast);">
+                ${secObj ? secObj.title : ''}
+              </span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg" style="background: var(--bg-primary); color: var(--text-muted);">
+                Question #${q.num}
+              </span>
+            </div>
+
+            <!-- Flag Button (Idea #2) -->
+            <button onclick="toggleFlag('${q.id}')"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer hover:scale-105 active:scale-95"
+              style="${isFlagged
+                ? 'background: var(--warning-bg); border-color: var(--warning); color: var(--warning);'
+                : 'background: var(--bg-primary); border-color: var(--border); color: var(--text-muted);'}"
+              title="Flag question for later review (Shortcut: F)">
+              <i class="fa-${isFlagged ? 'solid' : 'regular'} fa-flag"></i>
+              <span>${isFlagged ? 'Flagged' : 'Flag'}</span>
+              <span class="keycap ml-1 hidden sm:inline-flex">F</span>
+            </button>
+          </div>
+
+          ${bodyHtml}
+        </div>
+      `;
+
+      // Update counters & buttons
+      document.getElementById('q-counter-pill').textContent = `Q ${state.currentIndex + 1} of ${indices.length}`;
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+
+      const nextBtnText = document.getElementById('next-btn-text');
+      if (state.currentIndex === indices.length - 1) {
+        nextBtnText.textContent = 'Finish & View Results';
+      } else if (state.settings.instantFeedback && q.type !== 'case' && state.answers[q.id] !== undefined && !state.checked[q.id]) {
+        nextBtnText.textContent = 'Check Answer';
+      } else {
+        nextBtnText.textContent = 'Next Question';
+      }
+
+      renderSectionTabs();
+      updateProgressHUD();
+    }
+
+    function renderMultipleChoiceOrMatching(q) {
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      const selected = state.answers[q.id];
+      const isChecked = Boolean(state.checked[q.id]);
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        const isSelected = selected === idx;
+        const isCorrect = q.answer === idx;
+        let cardStyle = 'background: var(--bg-secondary); border-color: var(--border);';
+        let badgeIcon = '';
+
+        if (isChecked) {
+          if (isCorrect) {
+            cardStyle = 'background: var(--success-bg); border-color: var(--success); box-shadow: 0 0 0 1px var(--success);';
+            badgeIcon = '<i class="fa-solid fa-circle-check text-lg ml-auto" style="color: var(--success);"></i>';
+          } else if (isSelected && !isCorrect) {
+            cardStyle = 'background: var(--danger-bg); border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger);';
+            badgeIcon = '<i class="fa-solid fa-circle-xmark text-lg ml-auto" style="color: var(--danger);"></i>';
+          }
+        } else if (isSelected) {
+          cardStyle = 'background: var(--bg-card-hover); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent);';
+        }
+
+        // Clean duplicate leading letter if present in matching options
+        const cleanText = q.type === 'match' ? opt.replace(/^[A-H]\.\s*/, '') : opt;
+
+        return `
+          <button onclick="selectOption(${idx})"
+            class="option-btn w-full text-left p-4 sm:p-4 rounded-2xl border flex items-center gap-3.5 cursor-pointer hover:translate-x-1 transition-all"
+            style="${cardStyle}">
+            <span class="keycap shrink-0">${idx + 1}</span>
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0"
+              style="background: var(--bg-primary); color: var(--accent); border: 1px solid var(--border-strong);">
+              ${letters[idx]}
+            </span>
+            <span class="font-medium text-sm sm:text-base leading-snug">${cleanText}</span>
+            ${badgeIcon}
+          </button>
+        `;
+      }).join('');
+
+      const explanationHtml = isChecked ? `
+        <div class="mt-6 p-4 sm:p-5 rounded-2xl animate-slide-up flex items-start gap-3"
+          style="background: ${selected === q.answer ? 'var(--success-bg)' : 'var(--danger-bg)'}; border: 1px solid ${selected === q.answer ? 'var(--success)' : 'var(--danger)'};">
+          <i class="fa-solid ${selected === q.answer ? 'fa-sparkles' : 'fa-lightbulb'} text-lg mt-0.5"
+            style="color: ${selected === q.answer ? 'var(--success)' : 'var(--warning)'};"></i>
+          <div>
+            <div class="font-extrabold text-sm mb-1" style="color: ${selected === q.answer ? 'var(--success)' : 'var(--danger)'};">
+              ${selected === q.answer ? 'Correct!' : `Incorrect — Correct Answer is ${letters[q.answer]}`}
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">${q.explanation}</p>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <h2 class="font-display text-lg sm:text-2xl font-extrabold leading-snug mb-6">
+          ${q.prompt}
+        </h2>
+        <div class="grid grid-cols-1 ${q.options.length > 4 ? 'md:grid-cols-2' : ''} gap-3">
+          ${optionsHtml}
+        </div>
+        ${explanationHtml}
+      `;
+    }
+
+    function renderTrueFalse(q) {
+      const selected = state.answers[q.id];
+      const isChecked = Boolean(state.checked[q.id]);
+
+      const choices = [
+        { val: true, label: 'True', key: '1', icon: 'fa-check' },
+        { val: false, label: 'False', key: '2', icon: 'fa-xmark' }
+      ];
+
+      const buttonsHtml = choices.map(ch => {
+        const isSelected = selected === ch.val;
+        const isCorrect = q.answer === ch.val;
+        let style = 'background: var(--bg-secondary); border-color: var(--border);';
+        let statusIcon = '';
+
+        if (isChecked) {
+          if (isCorrect) {
+            style = 'background: var(--success-bg); border-color: var(--success); box-shadow: 0 0 0 2px var(--success);';
+            statusIcon = '<i class="fa-solid fa-circle-check text-xl ml-auto" style="color: var(--success);"></i>';
+          } else if (isSelected && !isCorrect) {
+            style = 'background: var(--danger-bg); border-color: var(--danger); box-shadow: 0 0 0 2px var(--danger);';
+            statusIcon = '<i class="fa-solid fa-circle-xmark text-xl ml-auto" style="color: var(--danger);"></i>';
+          }
+        } else if (isSelected) {
+          style = 'background: var(--bg-card-hover); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent);';
+        }
+
+        return `
+          <button onclick="selectTrueFalse(${ch.val})"
+            class="option-btn p-5 rounded-2xl border flex items-center gap-4 cursor-pointer hover:scale-[1.01] transition-all"
+            style="${style}">
+            <span class="keycap">${ch.key}</span>
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center font-bold" style="background: var(--bg-primary); color: var(--accent);">
+              <i class="fa-solid ${ch.icon}"></i>
+            </span>
+            <span class="text-lg font-extrabold">${ch.label}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      const explanationHtml = isChecked ? `
+        <div class="mt-6 p-4 sm:p-5 rounded-2xl animate-slide-up flex items-start gap-3"
+          style="background: ${selected === q.answer ? 'var(--success-bg)' : 'var(--danger-bg)'}; border: 1px solid ${selected === q.answer ? 'var(--success)' : 'var(--danger)'};">
+          <i class="fa-solid fa-circle-info text-lg mt-0.5" style="color: ${selected === q.answer ? 'var(--success)' : 'var(--danger)'};"></i>
+          <div>
+            <div class="font-extrabold text-sm mb-1" style="color: ${selected === q.answer ? 'var(--success)' : 'var(--danger)'};">
+              ${selected === q.answer ? 'Spot On!' : `Incorrect — Statement is ${q.answer ? 'TRUE' : 'FALSE'}`}
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed">${q.explanation}</p>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--accent);">True or False Statement</div>
+        <h2 class="font-display text-lg sm:text-2xl font-extrabold leading-snug mb-6">
+          "${q.prompt}"
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${buttonsHtml}
+        </div>
+        ${explanationHtml}
+      `;
+    }
+
+    function renderCaseStudy(q) {
+      const userText = state.answers[q.id] || '';
+      const revealed = Boolean(state.checked[q.id]);
+      const selfGrade = state.caseSelfGrades[q.id];
+
+      return `
+        <div class="p-4 sm:p-5 rounded-2xl mb-6 border-l-4" style="background: var(--bg-primary); border-color: var(--accent);">
+          <div class="text-xs font-extrabold uppercase tracking-wider mb-1.5" style="color: var(--accent);">
+            <i class="fa-solid fa-book-open mr-1.5"></i>${q.caseTitle}
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            ${q.passage}
+          </p>
+        </div>
+
+        <h2 class="font-display text-lg sm:text-xl font-extrabold leading-snug mb-4">
+          ${q.prompt}
+        </h2>
+
+        <textarea id="case-input-${q.id}" oninput="saveCaseText('${q.id}', this.value)"
+          rows="3"
+          placeholder="Type your analytical response here using evidence from the passage..."
+          class="w-full p-4 rounded-2xl border text-sm sm:text-base focus:outline-none"
+          style="background: var(--bg-secondary); border-color: var(--border-strong); color: var(--text-primary);">${userText}</textarea>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="revealCaseModel('${q.id}')"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer hover:scale-105 active:scale-95"
+            style="background: var(--bg-elevated); border: 1px solid var(--accent); color: var(--accent);">
+            <i class="fa-solid fa-eye mr-1.5"></i>${revealed ? 'Hide Model Answer' : 'Compare with Official Model Answer'}
+          </button>
+
+          ${revealed ? `
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold" style="color: var(--text-muted);">Self-Grade:</span>
+              <button onclick="gradeCaseStudy('${q.id}', 'correct')"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
+                style="${selfGrade === 'correct' ? 'background: var(--success); color: #052e16;' : 'background: var(--success-bg); color: var(--success); border: 1px solid var(--success);'}">
+                <i class="fa-solid fa-check mr-1"></i>Got It
+              </button>
+              <button onclick="gradeCaseStudy('${q.id}', 'review')"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
+                style="${selfGrade === 'review' ? 'background: var(--warning); color: #271502;' : 'background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning);'}">
+                <i class="fa-solid fa-rotate-right mr-1"></i>Needs Review
+              </button>
+            </div>
+          ` : ''}
+        </div>
+
+        ${revealed ? `
+          <div class="mt-5 p-4 sm:p-5 rounded-2xl animate-slide-up" style="background: var(--success-bg); border: 1px solid var(--success);">
+            <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color: var(--success);">
+              <i class="fa-solid fa-check-double mr-1.5"></i>Official Answer Key / Sample Response
+            </div>
+            <p class="text-sm font-medium leading-relaxed mb-2">${q.modelAnswer}</p>
+            <p class="text-xs" style="color: var(--text-secondary);"><strong>Key Concept:</strong> ${q.explanation}</p>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    /* ========================================================================
+       7. ANSWERING, STREAK LOGIC & AUTO-ADVANCE
+       ======================================================================== */
+    function selectOption(idx) {
+      const q = getCurrentQuestion();
+      if (q.type !== 'mc' && q.type !== 'match') return;
+
+      state.answers[q.id] = idx;
+
+      if (state.settings.instantFeedback) {
+        const wasAlreadyChecked = Boolean(state.checked[q.id]);
+        state.checked[q.id] = true;
+        const isCorrect = idx === q.answer;
+
+        if (!wasAlreadyChecked) {
+          if (isCorrect) {
+            state.streak++;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            playTone('correct');
+          } else {
+            state.streak = 0;
+            playTone('wrong');
+          }
+        } else {
+          playTone('click');
+        }
+
+        saveState();
+        renderCurrentQuestion('none');
+
+        if (isCorrect && state.settings.autoAdvance) {
+          setTimeout(() => {
+            if (getCurrentQuestion().id === q.id) nextQuestion();
+          }, 750);
+        }
+      } else {
+        playTone('click');
+        saveState();
+        renderCurrentQuestion('none');
+      }
+    }
+
+    function selectTrueFalse(val) {
+      const q = getCurrentQuestion();
+      if (q.type !== 'tf') return;
+
+      state.answers[q.id] = val;
+
+      if (state.settings.instantFeedback) {
+        const wasAlreadyChecked = Boolean(state.checked[q.id]);
+        state.checked[q.id] = true;
+        const isCorrect = val === q.answer;
+
+        if (!wasAlreadyChecked) {
+          if (isCorrect) {
+            state.streak++;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            playTone('correct');
+          } else {
+            state.streak = 0;
+            playTone('wrong');
+          }
+        } else {
+          playTone('click');
+        }
+
+        saveState();
+        renderCurrentQuestion('none');
+
+        if (isCorrect && state.settings.autoAdvance) {
+          setTimeout(() => {
+            if (getCurrentQuestion().id === q.id) nextQuestion();
+          }, 750);
+        }
+      } else {
+        playTone('click');
+        saveState();
+        renderCurrentQuestion('none');
+      }
+    }
+
+    function saveCaseText(qId, text) {
+      state.answers[qId] = text;
+      saveState();
+      updateProgressHUD();
+    }
+
+    function revealCaseModel(qId) {
+      playTone('click');
+      state.checked[qId] = !state.checked[qId];
+      saveState();
+      renderCurrentQuestion('none');
+    }
+
+    function gradeCaseStudy(qId, grade) {
+      playTone(grade === 'correct' ? 'correct' : 'click');
+      state.caseSelfGrades[qId] = grade;
+      if (grade === 'review') state.flagged[qId] = true;
+      saveState();
+      renderCurrentQuestion('none');
+    }
+
+    function toggleFlag(qId) {
+      playTone('click');
+      state.flagged[qId] = !state.flagged[qId];
+      saveState();
+      renderCurrentQuestion('none');
+    }
+
+    function handleNextAction() {
+      const q = getCurrentQuestion();
+      const indices = getActiveIndices();
+
+      // If instant feedback is ON, user picked an option, and hasn't checked it yet
+      if (state.settings.instantFeedback && q.type !== 'case' && state.answers[q.id] !== undefined && !state.checked[q.id]) {
+        state.checked[q.id] = true;
+        const isCorrect = state.answers[q.id] === q.answer;
+        playTone(isCorrect ? 'correct' : 'wrong');
+        if (isCorrect) state.streak++; else state.streak = 0;
+        saveState();
+        renderCurrentQuestion('none');
+        return;
+      }
+
+      if (state.currentIndex < indices.length - 1) {
+        nextQuestion();
+      } else {
+        showResultsDashboard();
+      }
+    }
+
+    function nextQuestion() {
+      const indices = getActiveIndices();
+      if (state.currentIndex < indices.length - 1) {
+        playTone('click');
+        state.currentIndex++;
+        renderCurrentQuestion('right');
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        playTone('click');
+        state.currentIndex--;
+        renderCurrentQuestion('left');
+      }
+    }
+
+    /* ========================================================================
+       8. PROGRESS HUD & RESULTS / MISTAKE CLINIC (IDEA #3)
+       ======================================================================== */
+    function updateProgressHUD() {
+      const total = QUESTIONS.length;
+      const answered = QUESTIONS.filter(q => isQuestionAnswered(q)).length;
+      const pct = Math.round((answered / total) * 100);
+
+      document.getElementById('progress-label').textContent = `Progress: ${answered} / ${total} Answered (${pct}%)`;
+      document.getElementById('mobile-progress-label').textContent = `${answered} / ${total} (${pct}%)`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      document.getElementById('mobile-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('streak-count').textContent = state.streak;
+      document.getElementById('mobile-streak-count').textContent = state.streak;
+    }
+
+    function showResultsDashboard() {
+      playTone('start');
+      // Mark all answered objective questions as checked so user sees full grading
+      QUESTIONS.forEach(q => {
+        if (q.type !== 'case' && state.answers[q.id] !== undefined) {
+          state.checked[q.id] = true;
+        }
+      });
+      saveState();
+
+      document.getElementById('question-stage').classList.add('hidden');
+      document.getElementById('flashcard-stage').classList.add('hidden');
+      state.flashcardMode = false;
+      const resScreen = document.getElementById('results-screen');
+      resScreen.classList.remove('hidden');
+
+      // Calculate objective score (53 auto-graded questions)
+      const objectiveQs = QUESTIONS.filter(q => q.type !== 'case');
+      const correctObj = objectiveQs.filter(q => state.answers[q.id] === q.answer).length;
+      const pct = Math.round((correctObj / objectiveQs.length) * 100);
+
+      document.getElementById('final-score-pct').textContent = `${pct}%`;
+      document.getElementById('final-score-fraction').textContent = `${correctObj} / ${objectiveQs.length} Auto-Graded Correct`;
+
+      // Section Breakdown
+      const breakdownGrid = document.getElementById('section-breakdown-grid');
+      breakdownGrid.innerHTML = SECTIONS.map(sec => {
+        const secQs = QUESTIONS.filter(q => q.section === sec.id);
+        let correctCount = 0;
+        secQs.forEach(q => {
+          if (q.type === 'case') {
+            if (state.caseSelfGrades[q.id] === 'correct') correctCount++;
+          } else if (state.answers[q.id] === q.answer) {
+            correctCount++;
+          }
+        });
+        const secPct = Math.round((correctCount / secQs.length) * 100);
+
+        return `
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border);">
+            <div class="text-xs font-bold mb-1" style="color: var(--accent);">${sec.shortTitle}</div>
+            <div class="flex items-end justify-between mb-2">
+              <span class="text-2xl font-extrabold">${correctCount}/${secQs.length}</span>
+              <span class="text-xs font-bold" style="color: var(--text-muted);">${secPct}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden bg-black/30">
+              <div class="h-full rounded-full" style="width: ${secPct}%; background: var(--accent);"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Count missed or flagged
+      const missedIndices = getMissedOrFlaggedIndices();
+      document.getElementById('missed-count-badge').textContent = missedIndices.length;
+    }
+
+    function getMissedOrFlaggedIndices() {
+      const list = [];
+      QUESTIONS.forEach((q, idx) => {
+        const isFlagged = Boolean(state.flagged[q.id]);
+        let isMissed = false;
+        if (q.type === 'case') {
+          isMissed = state.caseSelfGrades[q.id] === 'review';
+        } else {
+          isMissed = state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer;
+        }
+        if (isFlagged || isMissed) list.push(idx);
+      });
+      return list;
+    }
+
+    function startMissedRetry() {
+      const missed = getMissedOrFlaggedIndices();
+      if (missed.length === 0) {
+        return;
+      }
+      playTone('click');
+      state.filteredIndices = missed;
+      state.currentIndex = 0;
+      document.getElementById('results-screen').classList.add('hidden');
+      document.getElementById('question-stage').classList.remove('hidden');
+      const banner = document.getElementById('filter-banner');
+      banner.classList.remove('hidden');
+      document.getElementById('filter-banner-text').innerHTML = `<i class="fa-solid fa-fire-flame-curved mr-2"></i>Mistake Clinic: Practicing ${missed.length} Missed / Flagged Questions`;
+      renderCurrentQuestion('right');
+    }
+
+    function clearQuestionFilter() {
+      state.filteredIndices = null;
+      state.currentIndex = 0;
+      document.getElementById('filter-banner').classList.add('hidden');
+      renderCurrentQuestion('right');
+    }
+
+    function backToWorksheetFromResults() {
+      playTone('click');
+      document.getElementById('results-screen').classList.add('hidden');
+      document.getElementById('question-stage').classList.remove('hidden');
+      renderCurrentQuestion('left');
+    }
+
+    function resetAllProgress() {
+      state.answers = {};
+      state.checked = {};
+      state.caseSelfGrades = {};
+      state.flagged = {};
+      state.streak = 0;
+      state.filteredIndices = null;
+      state.currentIndex = 0;
+      saveState();
+      document.getElementById('filter-banner').classList.add('hidden');
+      backToWorksheetFromResults();
+    }
+
+    /* ========================================================================
+       9. IDEA #5: 3D FLASHCARD RAPID REVIEW MODE
+       ======================================================================== */
+    function toggleFlashcardMode(forceState) {
+      playTone('click');
+      state.flashcardMode = typeof forceState === 'boolean' ? forceState : !state.flashcardMode;
+      const qStage = document.getElementById('question-stage');
+      const fcStage = document.getElementById('flashcard-stage');
+      const resStage = document.getElementById('results-screen');
+      const btn = document.getElementById('flashcard-toggle-btn');
+
+      resStage.classList.add('hidden');
+
+      if (state.flashcardMode) {
+        qStage.classList.add('hidden');
+        fcStage.classList.remove('hidden');
+        btn.style.borderColor = 'var(--accent)';
+        btn.style.background = 'var(--accent)';
+        btn.style.color = 'var(--accent-contrast)';
+        renderFlashcard();
+      } else {
+        fcStage.classList.add('hidden');
+        qStage.classList.remove('hidden');
+        btn.style.background = 'var(--bg-elevated)';
+        btn.style.color = 'var(--text-primary)';
+        btn.style.borderColor = 'var(--border)';
+        renderCurrentQuestion('right');
+      }
+    }
+
+    function renderFlashcard() {
+      const indices = getActiveIndices();
+      const q = getCurrentQuestion();
+      const secObj = SECTIONS.find(s => s.id === q.section);
+
+      state.flashcardFlipped = false;
+      document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+      document.getElementById('fc-counter').textContent = `Card ${state.currentIndex + 1} / ${indices.length}`;
+      document.getElementById('fc-section-tag').textContent = secObj ? secObj.shortTitle : '';
+      document.getElementById('fc-front-text').textContent = q.prompt;
+
+      let ansText = '';
+      if (q.type === 'mc' || q.type === 'match') {
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+        ansText = `${letters[q.answer]}. ${q.options[q.answer].replace(/^[A-H]\.\s*/, '')}`;
+      } else if (q.type === 'tf') {
+        ansText = q.answer ? 'TRUE' : 'FALSE';
+      } else {
+        ansText = q.modelAnswer;
+      }
+
+      document.getElementById('fc-back-answer').textContent = ansText;
+      document.getElementById('fc-back-explanation').textContent = q.explanation;
+    }
+
+    function flipFlashcard() {
+      playTone('click');
+      state.flashcardFlipped = !state.flashcardFlipped;
+      const inner = document.getElementById('flashcard-inner');
+      if (state.flashcardFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
+    }
+
+    function nextFlashcard() {
+      const indices = getActiveIndices();
+      if (state.currentIndex < indices.length - 1) {
+        state.currentIndex++;
+        renderFlashcard();
+      }
+    }
+
+    function prevFlashcard() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderFlashcard();
+      }
+    }
+
+    function markFlashcard(mastered) {
+      const q = getCurrentQuestion();
+      playTone(mastered ? 'correct' : 'click');
+      state.masteredCards[q.id] = mastered;
+      if (!mastered) state.flagged[q.id] = true;
+      saveState();
+      nextFlashcard();
+    }
+
+    /* ========================================================================
+       10. MODALS: SETTINGS, FIELD GUIDE & QUESTION NAVIGATOR MAP
+       ======================================================================== */
+    function openSettings() {
+      playTone('click');
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettings() {
+      playTone('click');
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function setTheme(themeName) {
+      playTone('click');
+      state.settings.theme = themeName;
+      document.documentElement.setAttribute('data-theme', themeName);
+      saveState();
+    }
+
+    function setFontScale(scale) {
+      playTone('click');
+      state.settings.fontScale = scale;
+      document.body.classList.remove('font-scale-sm', 'font-scale-md', 'font-scale-lg');
+      document.body.classList.add(`font-scale-${scale}`);
+      saveState();
+    }
+
+    function updateSettings() {
+      state.settings.instantFeedback = document.getElementById('toggle-instant-feedback').checked;
+      state.settings.autoAdvance = document.getElementById('toggle-auto-advance').checked;
+      state.settings.sound = document.getElementById('toggle-sound').checked;
+      saveState();
+      if (state.started) renderCurrentQuestion('none');
+    }
+
+    function applySettingsToUI() {
+      document.documentElement.setAttribute('data-theme', state.settings.theme || 'burgundy');
+      document.body.classList.remove('font-scale-sm', 'font-scale-md', 'font-scale-lg');
+      document.body.classList.add(`font-scale-${state.settings.fontScale || 'md'}`);
+
+      document.getElementById('toggle-instant-feedback').checked = state.settings.instantFeedback;
+      document.getElementById('toggle-auto-advance').checked = state.settings.autoAdvance;
+      document.getElementById('toggle-sound').checked = state.settings.sound;
+    }
+
+    function toggleFieldGuide() {
+      playTone('click');
+      const modal = document.getElementById('field-guide-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    function toggleQuestionMap() {
+      playTone('click');
+      const modal = document.getElementById('question-map-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        const grid = document.getElementById('question-map-grid');
+        grid.innerHTML = QUESTIONS.map((q, idx) => {
+          let bg = 'background: var(--bg-primary); color: var(--text-secondary); border-color: var(--border);';
+          if (state.flagged[q.id]) {
+            bg = 'background: var(--warning-bg); color: var(--warning); border-color: var(--warning);';
+          } else if (q.type !== 'case' && state.answers[q.id] !== undefined) {
+            const ok = state.answers[q.id] === q.answer;
+            bg = ok
+              ? 'background: var(--success-bg); color: var(--success); border-color: var(--success);'
+              : 'background: var(--danger-bg); color: var(--danger); border-color: var(--danger);';
+          } else if (isQuestionAnswered(q)) {
+            bg = 'background: var(--success-bg); color: var(--success); border-color: var(--success);';
+          }
+
+          return `
+            <button onclick="jumpToExactQuestion(${idx})"
+              class="h-10 rounded-xl border text-xs font-extrabold cursor-pointer hover:scale-105"
+              style="${bg}">
+              ${idx + 1}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function jumpToExactQuestion(idx) {
+      state.filteredIndices = null;
+      document.getElementById('filter-banner').classList.add('hidden');
+      state.currentIndex = idx;
+      toggleQuestionMap();
+      renderCurrentQuestion('right');
+    }
+
+    /* ========================================================================
+       11. GLOBAL KEYBOARD SHORTCUT CONTROLLER (1-4, A-H, Enter, Arrows, F, G)
+       ======================================================================== */
+    document.addEventListener('keydown', (e) => {
+      // Ignore keyboard shortcuts when typing inside Case Study textarea
+      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+      if (activeTag === 'textarea' || activeTag === 'input') {
+        if (e.key === 'Escape') document.activeElement.blur();
+        return;
+      }
+
+      // Close modals on Escape
+      if (e.key === 'Escape') {
+        document.getElementById('settings-modal').classList.add('hidden');
+        document.getElementById('field-guide-modal').classList.add('hidden');
+        document.getElementById('question-map-modal').classList.add('hidden');
+        return;
+      }
+
+      // Landing screen: Enter starts the worksheet
+      if (!state.started) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          startWorksheet();
+        }
+        return;
+      }
+
+      // Flashcard Mode shortcuts
+      if (state.flashcardMode) {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === '1') {
+          markFlashcard(false);
+        } else if (e.key === '2') {
+          markFlashcard(true);
+        } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          e.preventDefault();
+          nextFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevFlashcard();
+        }
+        return;
+      }
+
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      // Number keys 1-8 for options / True-False
+      if (/^[1-8]$/.test(e.key)) {
+        const num = parseInt(e.key, 10) - 1;
+        if (q.type === 'mc' || q.type === 'match') {
+          if (num < q.options.length) {
+            e.preventDefault();
+            selectOption(num);
+          }
+        } else if (q.type === 'tf') {
+          if (num === 0) { e.preventDefault(); selectTrueFalse(true); }
+          if (num === 1) { e.preventDefault(); selectTrueFalse(false); }
+        }
+      }
+
+      // Letter keys A-H for Multiple Choice & Matching
+      const upper = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].includes(upper)) {
+        if (upper === 'F' && (q.type === 'mc' || q.type === 'tf')) {
+          // 'F' flags the question on MC/TF
+          e.preventDefault();
+          toggleFlag(q.id);
+          return;
+        }
+        const idx = upper.charCodeAt(0) - 65;
+        if ((q.type === 'mc' || q.type === 'match') && idx < q.options.length) {
+          e.preventDefault();
+          selectOption(idx);
+        }
+      }
+
+      // T / F keys for True/False
+      if (q.type === 'tf') {
+        if (upper === 'T') { e.preventDefault(); selectTrueFalse(true); }
+      }
+
+      // G key opens Visual Field Guide
+      if (upper === 'G') {
+        e.preventDefault();
+        toggleFieldGuide();
+      }
+
+      // Enter key advances to next question
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleNextAction();
+      }
+
+      // Left / Right Arrow navigation
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
